@@ -1,0 +1,5055 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B090A" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Дело №07-Н · Засекреченное досье" />
+  <meta property="og:description" content="Личный допуск: только для главного детектива. Вскрытие первой улики — 25 декабря в 00:00." />
+  <meta property="og:type" content="website" />
+  <title>Дело №07-Н · Пропавшая корона</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238e2430' stroke='%23e8be74' stroke-width='3'/%3E%3Cpath d='M18 28l6 6 8-12 8 12 6-6-3 15H21l-3-15Z' fill='none' stroke='%23f6d899' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b090a;
+      --bg-2: #120e10;
+      --glass: rgba(24, 19, 20, 0.76);
+      --glass-strong: rgba(20, 15, 16, 0.92);
+      --card: #151113;
+      --card-2: #1c1618;
+      --card-hi: rgba(255, 245, 228, 0.055);
+      --text: #f7f1e8;
+      --text-muted: #b8aa9b;
+      --text-dim: #7e7065;
+      --gold: #e8be74;
+      --gold-bright: #fae0a8;
+      --gold-deep: #b88437;
+      --gold-glow: rgba(232, 190, 116, 0.22);
+      --ruby: #c93b4b;
+      --ruby-deep: #8b202d;
+      --emerald: #34b37c;
+      --emerald-bright: #7be8b5;
+      --violet: #9d7bf0;
+      --sapphire: #19172a;
+      --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 85% 48% at 50% -8%, rgba(232, 190, 116, 0.16), transparent 64%),
+        radial-gradient(ellipse 60% 42% at 92% 14%, rgba(201, 59, 75, 0.13), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 8% 85%, rgba(132, 96, 214, 0.09), transparent 64%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(40px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Floating Dynamic Island Topbar */
+    .topbar {
+      position: sticky;
+      top: max(10px, env(safe-area-inset-top));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px 6px 6px;
+      border-radius: 999px;
+      background: rgba(18, 14, 16, 0.82);
+      border: 1px solid rgba(232, 190, 116, 0.22);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform 280ms var(--ease);
+    }
+
+    .seal-btn:active { transform: scale(0.91); }
+    .seal-btn.pulse { transform: scale(1.1); }
+
+    .topbar-brand {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .topbar-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .pill-icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 260ms var(--ease), background-color 260ms var(--ease), border-color 260ms var(--ease);
+    }
+
+    .pill-icon-btn:hover {
+      background: rgba(232, 190, 116, 0.14);
+      border-color: rgba(232, 190, 116, 0.36);
+    }
+
+    .pill-icon-btn:active { transform: scale(0.95); }
+    .pill-icon-btn.square { width: 36px; padding: 0; }
+    .pill-icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .nb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+      display: none;
+    }
+
+    .nb-dot.on { display: inline-block; }
+
+    /* Modern Double-Bezel Cards */
+    .bezel {
+      position: relative;
+      padding: 4px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(232, 190, 116, 0.24), rgba(255, 255, 255, 0.04) 45%, rgba(201, 59, 75, 0.16));
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .bezel.emerald-glow {
+      background: linear-gradient(155deg, rgba(52, 179, 124, 0.42), rgba(232, 190, 116, 0.18) 55%, rgba(52, 179, 124, 0.12));
+    }
+
+    .bezel-core {
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(232, 190, 116, 0.07), transparent 60%),
+        linear-gradient(180deg, #1b1518 0%, #110d0f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .bezel-core.warm-luxe {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(232, 190, 116, 0.16), transparent 52%),
+        radial-gradient(circle at 12% 90%, rgba(52, 179, 124, 0.1), transparent 55%),
+        linear-gradient(180deg, #21191b 0%, #151012 100%);
+      border-color: rgba(232, 190, 116, 0.22);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(232, 190, 116, 0.1);
+      border: 1px solid rgba(232, 190, 116, 0.25);
+    }
+
+    .eyebrow.ruby {
+      color: #ffb4be;
+      background: rgba(201, 59, 75, 0.16);
+      border-color: rgba(201, 59, 75, 0.35);
+    }
+
+    .eyebrow.emerald {
+      color: var(--emerald-bright);
+      background: rgba(52, 179, 124, 0.16);
+      border-color: rgba(52, 179, 124, 0.38);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 9vw, 44px);
+      font-weight: 700;
+      line-height: 1.02;
+      margin-top: 12px;
+      background: linear-gradient(180deg, #fffaf0 0%, #e7caa0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fff8ed;
+    }
+
+    .muted { color: var(--text-muted); }
+
+    /* Modern Island Buttons */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      cursor: pointer;
+      transition: transform 280ms var(--ease), background-color 280ms var(--ease), border-color 280ms var(--ease), box-shadow 280ms var(--ease), opacity 220ms var(--ease);
+    }
+
+    .btn:active { transform: scale(0.975); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f3ce88 0%, #cb9341 100%);
+      color: #17100b;
+      box-shadow:
+        0 10px 28px rgba(203, 147, 65, 0.3),
+        inset 0 1px 0 rgba(255, 251, 238, 0.72);
+    }
+
+    .btn-primary.plain { padding: 10px 20px; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.13);
+      color: var(--text);
+      padding: 10px 16px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(232, 190, 116, 0.12);
+      border-color: rgba(232, 190, 116, 0.34);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #c93b4b 0%, #8e202d 100%);
+      color: #fff5f6;
+      border-color: rgba(255, 200, 206, 0.2);
+      box-shadow: 0 10px 24px rgba(160, 34, 48, 0.3);
+      padding: 10px 18px;
+    }
+
+    .btn-label { flex: 1; text-align: center; }
+
+    .btn-circle {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      background: rgba(20, 14, 10, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 320ms var(--ease);
+    }
+
+    .btn:hover .btn-circle { transform: translate(2px, -1px) scale(1.05); }
+    .btn-circle svg { width: 16px; height: 16px; }
+
+    .btn-inline {
+      width: auto;
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+
+    /* Modern Dark Glass Inputs */
+    .field-input, .field-textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(10, 8, 9, 0.66);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 240ms var(--ease), box-shadow 240ms var(--ease), background-color 240ms var(--ease);
+    }
+
+    .field-input::placeholder, .field-textarea::placeholder {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 190, 116, 0.14);
+      background: rgba(14, 11, 13, 0.88);
+    }
+
+    .field-input.mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .feedback-line {
+      min-height: 19px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 7px;
+      color: #ff94a0;
+    }
+
+    .feedback-line.ok { color: var(--emerald-bright); }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 420ms var(--ease) both;
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-6px); }
+      48% { transform: translateX(6px); }
+      74% { transform: translateX(-3px); }
+    }
+
+    .shake { animation: shakeX 340ms var(--ease); }
+
+    /* Welcome Screen */
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 4px 2px;
+    }
+
+    .wax-hero {
+      width: 92px;
+      height: 92px;
+      margin: 10px auto 12px;
+      filter: drop-shadow(0 14px 28px rgba(201, 59, 75, 0.36));
+    }
+
+    .divider-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 190, 116, 0.25), transparent);
+      margin: 14px 0;
+    }
+
+    /* Demo Banner */
+    .test-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(201, 59, 75, 0.2), rgba(232, 190, 116, 0.1));
+      border: 1px solid rgba(201, 59, 75, 0.42);
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: #ffd7dc;
+    }
+
+    .test-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Pre-Launch Prologue & Live Countdown */
+    .prologue-card {
+      position: relative;
+      padding: 3px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(232, 190, 116, 0.45), rgba(201, 59, 75, 0.25) 52%, rgba(157, 123, 240, 0.28));
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+      animation: fadeUp 460ms var(--ease) both;
+    }
+
+    .prologue-inner {
+      border-radius: 23px;
+      padding: 18px 17px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(232, 190, 116, 0.16), transparent 54%),
+        radial-gradient(circle at 15% 88%, rgba(157, 123, 240, 0.14), transparent 56%),
+        linear-gradient(180deg, #1d161b 0%, #120e12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .cd-cell {
+      padding: 10px 4px;
+      border-radius: 15px;
+      background: rgba(8, 6, 9, 0.72);
+      border: 1px solid rgba(232, 190, 116, 0.26);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--gold-bright);
+    }
+
+    .cd-lbl {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .oath-box {
+      padding: 13px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .oath-box.done {
+      border-color: rgba(52, 179, 124, 0.48);
+      background: rgba(52, 179, 124, 0.1);
+    }
+
+    .oath-hold-btn {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(232, 190, 116, 0.24), rgba(201, 59, 75, 0.2));
+      color: var(--gold-bright);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms var(--ease);
+    }
+
+    .oath-hold-btn:active { transform: scale(0.94); }
+
+    .oath-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 60px;
+      height: 60px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    /* Board Hero & Progress */
+    .board-hero {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--emerald-bright));
+      transform-origin: left center;
+      transition: transform 520ms var(--ease);
+    }
+
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    /* Modern Bento Day Cards */
+    .days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card-shell {
+      padding: 1px;
+      border-radius: 22px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      transition: transform 280ms var(--ease), opacity 280ms var(--ease);
+    }
+
+    .day-card-shell.is-open {
+      background: linear-gradient(145deg, rgba(232, 190, 116, 0.5), rgba(201, 59, 75, 0.25));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+    }
+
+    .day-card-shell.is-solved {
+      background: linear-gradient(145deg, rgba(52, 179, 124, 0.46), rgba(232, 190, 116, 0.18));
+    }
+
+    .day-card-shell.is-sealed { opacity: 0.68; }
+
+    .day-card {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-radius: 21px;
+      background: linear-gradient(180deg, #1a1518 0%, #120e10 100%);
+      color: var(--text);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: transform 260ms var(--ease), background-color 260ms var(--ease);
+    }
+
+    .day-card:active { transform: scale(0.985); }
+
+    .day-num {
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(232, 190, 116, 0.08);
+      border: 1px solid rgba(232, 190, 116, 0.22);
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+
+    .day-card-shell.is-solved .day-num {
+      background: rgba(52, 179, 124, 0.15);
+      border-color: rgba(52, 179, 124, 0.42);
+    }
+
+    .day-num strong {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .day-card-shell.is-solved .day-num strong { color: var(--emerald-bright); }
+
+    .day-num span {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .day-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .day-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-open {
+      background: rgba(232, 190, 116, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(232, 190, 116, 0.36);
+    }
+
+    .status-code {
+      background: rgba(201, 59, 75, 0.22);
+      color: #ffb1ba;
+      border: 1px solid rgba(201, 59, 75, 0.42);
+    }
+
+    .status-sealed {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .status-solved {
+      background: rgba(52, 179, 124, 0.2);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 179, 124, 0.42);
+    }
+
+    .day-title {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .day-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .day-arrow {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .day-arrow svg { width: 14px; height: 14px; }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border: 1px solid rgba(52, 179, 124, 0.55);
+      color: var(--emerald-bright);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      background: rgba(52, 179, 124, 0.16);
+    }
+
+    /* Chapter View */
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .back-btn svg { width: 15px; height: 15px; }
+
+    .chapter-story {
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-card {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(232, 190, 116, 0.07);
+      border: 1px solid rgba(232, 190, 116, 0.2);
+      font-size: 12.5px;
+      color: #efe0c2;
+      line-height: 1.45;
+    }
+
+    /* Modern Stash Reveal Card */
+    .reward-card {
+      margin-top: 2px;
+      animation: fadeUp 440ms var(--ease) both;
+    }
+
+    .stash-box {
+      margin-top: 10px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(232, 190, 116, 0.09);
+      border: 1px solid rgba(232, 190, 116, 0.3);
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff6e5;
+      line-height: 1.45;
+    }
+
+    .tag-entry {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-chip {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(232, 190, 116, 0.42);
+      background: rgba(232, 190, 116, 0.1);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ─── PUZZLE 1: Modern Foil Scratch Card ─── */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 190, 116, 0.35);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232, 190, 116, 0.18), transparent 68%),
+        linear-gradient(145deg, #21191c 0%, #151013 100%);
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-under {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .scratch-under .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+    }
+
+    .scratch-under strong {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.22;
+      color: #fff8eb;
+      max-width: 92%;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 500ms var(--ease);
+    }
+
+    .scratch-canvas.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold-bright);
+    }
+
+    /* ─── PUZZLE 2: Modern Dark-Glass Red Thread Board ─── */
+    .corkboard {
+      position: relative;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(201, 59, 75, 0.08), transparent 70%),
+        #120e11;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .thread-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .thread-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .thread-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pin-card {
+      position: relative;
+      min-height: 60px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(180deg, rgba(36, 28, 31, 0.92) 0%, rgba(24, 18, 21, 0.95) 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 11.8px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease);
+    }
+
+    .pin-card::before {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fae0a8, #b57e2d);
+      box-shadow: 0 0 8px rgba(232, 190, 116, 0.45);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .pin-card.left-item { padding-right: 18px; }
+    .pin-card.left-item::before { right: 7px; }
+    .pin-card.right-item { padding-left: 18px; }
+    .pin-card.right-item::before { left: 7px; }
+
+    .pin-card.selected {
+      border-color: var(--gold-bright);
+      background: rgba(232, 190, 116, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .pin-card.matched {
+      border-color: rgba(52, 179, 124, 0.55);
+      background: linear-gradient(180deg, rgba(36, 74, 57, 0.42) 0%, rgba(20, 44, 34, 0.52) 100%);
+      color: #d7faea;
+    }
+
+    /* ─── PUZZLE 3: Modern Princess Bento Cards ─── */
+    .dossier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dossier-item {
+      padding: 13px;
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 240ms var(--ease), background-color 240ms var(--ease);
+    }
+
+    .dossier-item.done {
+      border-color: rgba(52, 179, 124, 0.48);
+      background: rgba(52, 179, 124, 0.09);
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .dossier-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(232, 190, 116, 0.16), rgba(201, 59, 75, 0.12));
+      border: 1px solid rgba(232, 190, 116, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+    }
+
+    .dossier-icon svg { width: 20px; height: 20px; }
+
+    .dossier-clue {
+      font-size: 13.2px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .chip-choice {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(12, 9, 11, 0.66);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+
+    .chip-choice:hover:not(:disabled) {
+      border-color: rgba(232, 190, 116, 0.38);
+      background: rgba(232, 190, 116, 0.1);
+    }
+
+    .chip-choice:active:not(:disabled) { transform: scale(0.96); }
+
+    .chip-choice.correct {
+      background: rgba(52, 179, 124, 0.28);
+      border-color: var(--emerald-bright);
+      color: #c8f9e2;
+    }
+
+    /* ─── PUZZLE 4: UV Tabletop + Syllable Assembly ─── */
+    .uv-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .uv-mode-btn {
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    .uv-mode-btn.active {
+      background: linear-gradient(135deg, rgba(157, 123, 240, 0.34), rgba(103, 68, 190, 0.34));
+      color: #f3ebff;
+    }
+
+    .uv-mode-btn.lamp.active {
+      background: linear-gradient(135deg, rgba(232, 190, 116, 0.28), rgba(184, 132, 55, 0.25));
+      color: var(--gold-bright);
+    }
+
+    .uv-wrap {
+      position: relative;
+      width: 100%;
+      height: 268px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(157, 123, 240, 0.4);
+      background: #0a0710;
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.8);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .uv-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .uv-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #dcd0f8;
+    }
+
+    .uv-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .uv-slot {
+      padding: 8px 4px;
+      border-radius: 11px;
+      border: 1px dashed rgba(157, 123, 240, 0.32);
+      background: rgba(157, 123, 240, 0.07);
+      color: #a494c8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .uv-slot.found {
+      border-style: solid;
+      border-color: rgba(52, 179, 124, 0.58);
+      background: rgba(52, 179, 124, 0.18);
+      color: var(--emerald-bright);
+    }
+
+    .uv-stage2 {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(232, 190, 116, 0.28);
+      background: rgba(255, 255, 255, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 340ms var(--ease) both;
+    }
+
+    .uv-answer-row, .uv-tiles-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .uv-answer-slot {
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(10, 8, 9, 0.72);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .uv-answer-slot.filled {
+      border-color: var(--gold);
+      background: rgba(232, 190, 116, 0.16);
+    }
+
+    .uv-tile-btn {
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid rgba(232, 190, 116, 0.42);
+      background: linear-gradient(180deg, rgba(232, 190, 116, 0.22), rgba(232, 190, 116, 0.1));
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+    }
+
+    .uv-tile-btn:active { transform: scale(0.94); }
+    .uv-tile-btn:disabled { opacity: 0.28; cursor: default; }
+
+    /* ─── PUZZLE 5: Modern Watchmaker Caesar Rotor ─── */
+    .cipher-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cipher-riddle {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(232, 190, 116, 0.24);
+      background: rgba(232, 190, 116, 0.07);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #f2e2c2;
+      text-align: center;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-svg {
+      width: 248px;
+      height: 248px;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .wheel-inner {
+      transform-origin: 124px 124px;
+      transition: transform 280ms var(--ease);
+    }
+
+    .wheel-inner.dragging { transition: none; }
+
+    .wheel-controls {
+      display: grid;
+      grid-template-columns: 44px 44px 1fr 44px 44px;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .dial-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dial-btn:active { transform: scale(0.93); }
+
+    .shift-readout {
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(232, 190, 116, 0.28);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+
+    .telegram-box {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: rgba(10, 8, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: center;
+      transition: border-color 260ms var(--ease), background-color 260ms var(--ease);
+    }
+
+    .telegram-box.aligned {
+      border-color: rgba(52, 179, 124, 0.52);
+      background: rgba(22, 48, 37, 0.34);
+    }
+
+    .telegram-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .telegram-box.aligned .telegram-label { color: var(--emerald-bright); }
+
+    .telegram-text {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.52;
+      color: #f4e6cc;
+      word-break: break-word;
+    }
+
+    .cipher-answer-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ─── PUZZLE 6: Modern Witness Interrogation Cards ─── */
+    .suspect-card {
+      border-radius: 17px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 240ms var(--ease), background-color 240ms var(--ease);
+    }
+
+    .suspect-card.active-open {
+      border-color: rgba(232, 190, 116, 0.34);
+      background: rgba(232, 190, 116, 0.05);
+    }
+
+    .suspect-card.caught {
+      border-color: rgba(52, 179, 124, 0.55);
+      background: rgba(52, 179, 124, 0.11);
+    }
+
+    .suspect-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .suspect-avatar {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 13px;
+      background: rgba(232, 190, 116, 0.1);
+      border: 1px solid rgba(232, 190, 116, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+    }
+
+    .suspect-avatar svg { width: 21px; height: 21px; }
+
+    .suspect-name {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .suspect-quote {
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: rgba(10, 8, 10, 0.65);
+      border-left: 3px solid var(--gold);
+      color: #f3eadc;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    /* ─── PUZZLE 7: 2-PHASE GRAND FINALE (Watchmaker Vault + Star Crown) ─── */
+    .finale-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .key-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .key-pill {
+      padding: 6px 2px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      text-align: center;
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .key-pill.known {
+      border-color: rgba(52, 179, 124, 0.48);
+      background: rgba(52, 179, 124, 0.14);
+    }
+
+    .key-pill span {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .key-pill strong {
+      font-size: 14px;
+      color: var(--gold-bright);
+    }
+
+    .key-pill.known strong { color: var(--emerald-bright); }
+
+    .vault-core-card {
+      padding: 16px 13px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(232, 190, 116, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(120, 92, 220, 0.14), transparent 62%),
+        linear-gradient(180deg, #171422 0%, #0e0b13 100%);
+      border: 1px solid rgba(232, 190, 116, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vault-ring-svg {
+      width: 156px;
+      height: 156px;
+      display: block;
+    }
+
+    .code-slots-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+
+    .code-slot-btn {
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 6, 11, 0.78);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 200ms var(--ease), transform 180ms var(--ease), background-color 200ms var(--ease);
+    }
+
+    .code-slot-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(232, 190, 116, 0.16);
+      box-shadow: 0 0 0 3px rgba(232, 190, 116, 0.15);
+    }
+
+    .code-slot-btn.filled {
+      border-color: rgba(232, 190, 116, 0.42);
+    }
+
+    .vault-numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+
+    .vkey-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .vkey-btn:hover { background: rgba(232, 190, 116, 0.14); }
+    .vkey-btn:active { transform: scale(0.94); background: rgba(232, 190, 116, 0.24); }
+
+    /* Phase 2: Midnight Constellation Canvas */
+    .constellation-card {
+      padding: 14px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(130, 102, 236, 0.22), transparent 62%),
+        linear-gradient(180deg, #131126 0%, #090812 100%);
+      border: 1px solid rgba(232, 190, 116, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 420ms var(--ease) both;
+    }
+
+    .star-memory-pill {
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(232, 190, 116, 0.11);
+      border: 1px solid rgba(232, 190, 116, 0.28);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .star-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 256px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #070610;
+    }
+
+    .star-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .finale-letter {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      line-height: 1.54;
+      color: #f6ede0;
+      white-space: pre-line;
+    }
+
+    .finale-sign {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-align: right;
+    }
+
+    /* ─── MODALS & NOTEBOOK 2.0 ─── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(5, 4, 6, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 220ms var(--ease);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 89dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(155deg, rgba(232, 190, 116, 0.34), rgba(255, 255, 255, 0.06), rgba(201, 59, 75, 0.24));
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-inner {
+      border-radius: 23px;
+      background: #141013;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .nb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nb-card {
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nb-card.is-solved {
+      border-color: rgba(232, 190, 116, 0.32);
+      background: rgba(232, 190, 116, 0.06);
+    }
+
+    .nb-card.is-tagged {
+      border-color: rgba(52, 179, 124, 0.45);
+      background: rgba(52, 179, 124, 0.09);
+    }
+
+    .nb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nb-day-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .nb-stash-note {
+      font-size: 12px;
+      color: #e6d6bc;
+      line-height: 1.38;
+    }
+
+    .nb-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* PIN & Director Panel */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 6px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      transition: background-color 180ms var(--ease);
+    }
+
+    .pin-dot.filled { background: var(--gold); }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .key-btn:active { background: rgba(232, 190, 116, 0.2); }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.44);
+    }
+
+    .tab-btn {
+      padding: 8px 6px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(232, 190, 116, 0.2);
+      color: var(--gold-bright);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex: 0 0 48px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background-color 240ms var(--ease);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff8ea;
+      transition: transform 240ms var(--ease);
+    }
+
+    .switch.on { background: var(--emerald); }
+    .switch.on::after { transform: translateX(20px); }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .cheat-table th, .cheat-table td {
+      text-align: left;
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    .cheat-table th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 80;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 28px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(24, 18, 20, 0.96);
+      border: 1px solid rgba(232, 190, 116, 0.45);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      transition: transform 260ms var(--ease), opacity 260ms var(--ease);
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      padding-top: 4px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
+      .app-shell { padding-top: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Floating Dynamic Island Header -->
+    <header class="topbar" id="topbar" aria-label="Панель дела">
+      <div class="topbar-left">
+        <button class="seal-btn" id="sealSecretBtn" type="button" title="Печать дела №07-Н" aria-label="Сургучная печать дела 07-Н">
+          <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxG" cx="35%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#da4a5a" />
+                <stop offset="56%" stop-color="#982230" />
+                <stop offset="100%" stop-color="#531018" />
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#waxG)" stroke="rgba(232,190,116,0.55)" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(250,224,168,0.45)" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+            <path d="M22 27l3.5 3.6L32 22.5l6.5 8.1L42 27l-2.2 10H24.2L22 27Z" fill="none" stroke="#fae0a8" stroke-width="1.7" stroke-linejoin="round"/>
+            <text x="32" y="49" text-anchor="middle" fill="#fae0a8" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700">07</text>
+          </svg>
+        </button>
+        <div class="topbar-brand">
+          <span class="topbar-title">Дело №07-Н</span>
+          <span class="topbar-sub" id="topbarClues">Ключей: 0 / 6</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-icon-btn" id="openNotebookBtn" type="button" aria-label="Открыть блокнот улик">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/>
+            <path d="M8 7h7M8 11h7M8 15h4"/>
+          </svg>
+          <span>Блокнот</span>
+          <span class="nb-dot" id="nbDot"></span>
+        </button>
+        <button class="pill-icon-btn square" id="soundToggleBtn" type="button" aria-label="Звук" title="Звук">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+            <path d="m16 9 5 6M21 9l-5 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: Welcome Gate -->
+    <section class="screen active" id="screenWelcome" aria-label="Вход в дело">
+      <div class="bezel">
+        <div class="bezel-core warm-luxe">
+          <div class="envelope-wrap">
+            <span class="eyebrow">Бюро Уютных Расследований</span>
+            <h1 class="display-title">Дело №07-Н:<br/>Пропавшая корона</h1>
+            <p class="muted" style="margin:10px 0 6px; font-size:14px; max-width:33ch;">
+              Тебе доставлено закрытое предновогоднее досье. Семь зимних вечеров, семь тайных улик в квартире и один часовой сейф для ночи 31 декабря.
+            </p>
+
+            <svg class="wax-hero" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxBig" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#e05060" />
+                  <stop offset="56%" stop-color="#96202e" />
+                  <stop offset="100%" stop-color="#4c0e16" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="52" fill="url(#waxBig)" stroke="rgba(232,190,116,0.6)" stroke-width="2"/>
+              <circle cx="60" cy="60" r="41" fill="none" stroke="rgba(250,224,168,0.55)" stroke-width="1.4" stroke-dasharray="3.5 3"/>
+              <path d="M39 51l7.5 7.5L60 41l13.5 17.5L81 51l-4.2 20H43.2L39 51Z" fill="none" stroke="#fae0a8" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="60" y="90" text-anchor="middle" fill="#fae0a8" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="700">VII</text>
+            </svg>
+
+            <div class="divider-line"></div>
+
+            <form id="loginForm" style="width:100%;" novalidate>
+              <label class="form-label" for="detectiveNameInput">Имя главного детектива</label>
+              <input class="field-input" id="detectiveNameInput" type="text" autocomplete="off" placeholder="Кому адресовано дело?" />
+              <div class="feedback-line" id="loginFeedback" role="alert"></div>
+              <button class="btn btn-primary" type="submit" style="margin-top:8px;">
+                <span class="btn-label">Открыть личное досье</span>
+                <span class="btn-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8"/>
+                  </svg>
+                </span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">Секретный архив · 25–31 декабря</div>
+    </section>
+
+    <!-- SCREEN 2: Investigation Board -->
+    <section class="screen" id="screenBoard" aria-label="Доска расследования">
+      <div id="boardTestBanner" class="test-banner" style="display:none;">
+        <span>Демо-режим ведущего (все 7 дней открыты)</span>
+        <div class="test-banner-actions">
+          <button class="btn btn-secondary btn-inline" id="demoTogglePrologueBtn" type="button" style="min-height:30px; padding:4px 10px; font-size:11px;">Пролог 25 дек</button>
+          <button class="btn btn-secondary btn-inline" id="demoFillTagsBannerBtn" type="button" style="min-height:30px; padding:4px 10px; font-size:11px;">Заполнить 6 бирок</button>
+          <button class="btn btn-secondary btn-inline" id="quickExitTestBtn" type="button" style="min-height:30px; padding:4px 10px; font-size:11px;">Настройки</button>
+        </div>
+      </div>
+
+      <div id="prologueMount" style="display:none;"></div>
+
+      <div class="board-hero">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="eyebrow">Детектив Настя</span>
+          <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted);">25 → 31 ДЕК</span>
+        </div>
+        <h2 class="section-title" style="font-size:30px; margin-top:2px;">Доска расследования</h2>
+        <p class="muted" style="margin:0; font-size:13.2px;">
+          Разгадывай по одной главе в день и забирай бумажную бирку из подарка — слова открывают следующий вечер и собирают 6 цифр к сейфу 31 декабря.
+        </p>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="transform:scaleX(0)"></div></div>
+          <span class="progress-label" id="progressText">0 / 7 глав</span>
+        </div>
+      </div>
+
+      <div class="days-list" id="daysList"></div>
+
+      <div class="footer-note">Ключей сейфа в блокноте: <span id="footerCodesCount">0</span> / 6</div>
+    </section>
+
+    <!-- SCREEN 3: Chapter View -->
+    <section class="screen" id="screenChapter" aria-label="Глава расследования">
+      <div class="chapter-nav">
+        <button class="back-btn" id="backToBoardBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>К доске</span>
+        </button>
+        <span class="eyebrow" id="chapterDayBadge">День 1 · 25 дек</span>
+      </div>
+
+      <div id="chapterContent"></div>
+    </section>
+  </main>
+
+  <!-- Notebook 2.0 Modal -->
+  <div class="modal-backdrop" id="notebookModal" role="dialog" aria-modal="true" aria-labelledby="notebookTitle">
+    <div class="modal-sheet">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Досье и ключи</span>
+            <h3 id="notebookTitle" class="section-title" style="font-size:25px; margin-top:4px;">Блокнот улик</h3>
+          </div>
+          <button class="close-btn" type="button" data-close="notebookModal" aria-label="Закрыть">&times;</button>
+        </div>
+
+        <div id="nbDemoBar" class="test-banner" style="display:none;">
+          <span>Тест без бумажных бирок на руках:</span>
+          <button class="btn btn-primary plain btn-inline" id="nbDemoFillBtn" type="button" style="min-height:30px; padding:4px 11px; font-size:11px;">Заполнить все 6 бирок</button>
+        </div>
+
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Код часового сейфа 31 декабря</div>
+          <div class="key-strip" id="nbKeyStrip"></div>
+        </div>
+
+        <div class="nb-list" id="notebookList"></div>
+
+        <div style="padding:12px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03);">
+          <label class="form-label" for="nbCodeInput">Вписать слово с бумажной бирки подарка</label>
+          <div style="display:flex; gap:8px;">
+            <input class="field-input mono" id="nbCodeInput" type="text" autocomplete="off" placeholder="СЛОВО С БУМАЖНОЙ БИРКИ" />
+            <button class="btn btn-primary plain btn-inline" id="nbCodeSubmitBtn" type="button" style="flex:0 0 auto; min-height:46px;">Ок</button>
+          </div>
+          <div class="feedback-line" id="nbCodeFeedback" style="min-height:18px; margin-top:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Director PIN Modal -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-sheet">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Служебный вход</span>
+            <h3 id="pinTitle" class="section-title" style="font-size:24px; margin-top:4px;">Режим ведущего</h3>
+          </div>
+          <button class="close-btn" type="button" data-close="pinModal" aria-label="Закрыть">&times;</button>
+        </div>
+        <p class="muted" style="margin:0; font-size:13px; text-align:center;">Введите 4-значный PIN ведущего</p>
+        <div class="pin-dots" id="pinDots">
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="feedback-line" id="pinFeedback" style="text-align:center; margin-top:0;"></div>
+        <div class="keypad" id="pinKeypad">
+          <button class="key-btn" type="button" data-key="1">1</button>
+          <button class="key-btn" type="button" data-key="2">2</button>
+          <button class="key-btn" type="button" data-key="3">3</button>
+          <button class="key-btn" type="button" data-key="4">4</button>
+          <button class="key-btn" type="button" data-key="5">5</button>
+          <button class="key-btn" type="button" data-key="6">6</button>
+          <button class="key-btn" type="button" data-key="7">7</button>
+          <button class="key-btn" type="button" data-key="8">8</button>
+          <button class="key-btn" type="button" data-key="9">9</button>
+          <button class="key-btn" type="button" data-key="C" style="font-size:12px;">Сброс</button>
+          <button class="key-btn" type="button" data-key="0">0</button>
+          <button class="key-btn" type="button" data-key="B" style="font-size:15px;">&larr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Director Panel Modal -->
+  <div class="modal-backdrop" id="directorModal" role="dialog" aria-modal="true" aria-labelledby="directorTitle">
+    <div class="modal-sheet">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Панель Никиты</span>
+            <h3 id="directorTitle" class="section-title" style="font-size:24px; margin-top:4px;">Режим ведущего</h3>
+          </div>
+          <button class="close-btn" type="button" data-close="directorModal" aria-label="Закрыть">&times;</button>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-dtab="control">Управление</button>
+          <button class="tab-btn" type="button" data-dtab="stashes">Тайники</button>
+          <button class="tab-btn" type="button" data-dtab="cheat">Шпаргалка</button>
+        </div>
+
+        <div id="dtab-control" class="dtab-pane" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="toggle-row">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Тестовый режим</div>
+              <div class="muted" style="font-size:12px;">Снимает блокировки по дате и кодам</div>
+            </div>
+            <button class="switch" id="testModeSwitch" type="button" role="switch" aria-checked="false" aria-label="Тестовый режим"></button>
+          </div>
+
+          <div>
+            <label class="form-label" for="cfgStartDate">Дата старта 1-го дня</label>
+            <input class="field-input" id="cfgStartDate" type="date" />
+          </div>
+
+          <button class="btn btn-primary plain" id="copyShareLinkBtn" type="button">Скопировать ссылку для Насти</button>
+          <textarea class="field-textarea" id="shareLinkPreview" readonly style="min-height:60px; font-family:var(--font-mono); font-size:11px; display:none;"></textarea>
+
+          <div class="row-2">
+            <button class="btn btn-secondary" id="saveDirectorBtn" type="button" style="font-size:13px;">Сохранить дату</button>
+            <button class="btn btn-burgundy" id="resetProgressBtn" type="button" style="font-size:13px;">Сбросить прогресс</button>
+          </div>
+          <div id="resetConfirmRow" style="display:none; padding:10px; border-radius:12px; border:1px solid rgba(201,59,75,0.5); background:rgba(201,59,75,0.14);">
+            <div style="font-size:12.5px; margin-bottom:8px;">Точно очистить пройденные дни и введённые бирки?</div>
+            <div class="row-2">
+              <button class="btn btn-burgundy" id="confirmResetBtn" type="button" style="min-height:38px; font-size:12px;">Да, очистить</button>
+              <button class="btn btn-secondary" id="cancelResetBtn" type="button" style="min-height:38px; font-size:12px;">Отмена</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dtab-stashes" class="dtab-pane" style="display:none; flex-direction:column; gap:10px;">
+          <div id="stashesEditorList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div>
+            <label class="form-label" for="cfgFinalLetter">Финальное письмо 31 декабря</label>
+            <textarea class="field-textarea" id="cfgFinalLetter" style="min-height:110px;"></textarea>
+          </div>
+          <button class="btn btn-primary plain" id="saveStashesBtn" type="button">Сохранить тайники и письмо</button>
+        </div>
+
+        <div id="dtab-cheat" class="dtab-pane" style="display:none; flex-direction:column; gap:10px;">
+          <table class="cheat-table" id="cheatTable"></table>
+          <div class="hint-card" style="font-size:12px;">
+            PIN ведущего: <strong>1231</strong> · Комбинация сейфа: <strong>7-2-5-9-3-1</strong><br/>
+            Вход в панель: удерживайте печать 07 (1.2 сек) или тапните 5 раз.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'delo_07_nastya_state_v1';
+    const DIRECTOR_PIN = '1231';
+    const VAULT_CODE = '725931';
+    const ACCEPTED_NAMES = ['настя', 'настенька', 'анастасия'];
+
+    const RU_ALPHA = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+    const CAESAR_SHIFT = 12;
+    const CAESAR_PLAIN = 'ПЕРВЫЕ БУКВЫ ДАДУТ ПАРОЛЬ: КТО АГЕНТУ РАССКАЗАЛ МАРШРУТ АРХИВНОЙ НАХОДКИ';
+    const CAESAR_ANSWER = 'КАРМАН';
+
+    function caesarShiftText(text, shift) {
+      const n = RU_ALPHA.length;
+      const normShift = ((shift % n) + n) % n;
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const idx = RU_ALPHA.indexOf(ch);
+        out += idx === -1 ? ch : RU_ALPHA[(idx + normShift) % n];
+      }
+      return out;
+    }
+
+    const CAESAR_CIPHER = caesarShiftText(CAESAR_PLAIN, CAESAR_SHIFT);
+
+    const DEFAULT_CONFIG = {
+      startDate: '2026-12-25',
+      stashes: [
+        'На кухне — загляни в шкафчик, где живут приправы и специи.',
+        'В спальне — под кроватью, в бельевом ящике или сразу за спинкой дивана.',
+        'На книжной полке или там, где лежат блокноты, пряжа и творческие штуки.',
+        'В шкафу с одеждой на любимой полке или рядом с зеркалом.',
+        'В прихожей — проверь карман любимой зимней куртки или сумочку.',
+        'В ванной — внутри выключенной стиральной машины (не включать!) или на полке с мягкими полотенцами.',
+        'Под ёлкой — в самом главном новогоднем тайнике!'
+      ],
+      finalLetter:
+        'Моя любимая Настя,\n\n' +
+        'Дело №07-Н официально закрыто. Семь дней подряд ты искала улики, стирала золотой воск, связывала наши моменты с 12 июня и Равай Бич и поймала стиральную машину с поличным.\n\n' +
+        'Этот новогодний финал я берёг специально для ночи 31 декабря. Пусть маленький сказочный талисман всегда напоминает тебе, как сильно я люблю твою улыбку, твоё творчество и наш уютный мир — с принцессами, пряжей и тёплым какао.\n\n' +
+        'С Новым годом, мой главный детектив!'
+    };
+
+    const CHAPTERS = [
+      {
+        day: 1,
+        title: 'Тёплый след у камина',
+        subtitle: 'Золотой восковой слой',
+        teaserLocked: 'Первая улика спрятана под слоем золотого воска и точно согреет зимний вечер…',
+        story: 'В штаб поступила запечатанная карточка: «Первая улика согревает ладони, но прячется под слоем золотого воска». Сотри покрытие пальцем, чтобы проявить тайник.',
+        mechanic: 'scratch',
+        giftHint: 'Свёрток Дня 1 (25 дек)',
+        codeWord: 'КАКАО',
+        vaultDigit: '7',
+        hints: [
+          'Проведи пальцем по золотому слою — он стирается, как защитная фольга.',
+          'Нажми «Сдуть остатки» после стирания трети карточки — и проверь кухонный шкафчик с приправами.'
+        ]
+      },
+      {
+        day: 2,
+        title: 'Личное дело: о нас',
+        subtitle: 'Четыре нити нашей истории',
+        teaserLocked: 'Вторая папка проверит, насколько хорошо ты помнишь самые тёплые детали нашей истории…',
+        story: 'Чтобы получить доступ ко второму тайнику, подтверди личность. Свяжи красной нитью четыре вопроса о нас с правильными ответами — нажми слева, потом справа.',
+        mechanic: 'threads',
+        giftHint: 'Свёрток Дня 2 (26 дек)',
+        codeWord: 'УЮТ',
+        vaultDigit: '2',
+        hints: [
+          'Начни с самого тёплого: 12 июня — наша дата, а в Таиланде мы жили на Равай Бич.',
+          'Никита в последнее время поёт «Кто пчёлок уважает», а лучший создатель контента — конечно же Настя.'
+        ],
+        pairs: [
+          { id: 'p1', left: 'Когда мы начали встречаться?', right: '12 июня' },
+          { id: 'p2', left: 'Где мы жили в Таиланде?', right: 'Равай Бич' },
+          { id: 'p3', left: 'Какую песню Никита поёт в последнее время?', right: '«Кто пчёлок уважает»' },
+          { id: 'p4', left: 'Кто лучший создатель контента?', right: 'Настя' }
+        ],
+        rightOrder: ['p3', 'p1', 'p4', 'p2']
+      },
+      {
+        day: 3,
+        title: 'Засекреченный фоторобот',
+        subtitle: 'Архив четырёх принцесс',
+        teaserLocked: 'Из сказочного архива исчезли четыре королевских досье. Придётся опознать каждую героиню…',
+        story: 'Из секретного архива пропали четыре сказочные обложки. Опознай каждую принцессу по её вещественным доказательствам — тогда откроется третий тайник.',
+        mechanic: 'princess',
+        giftHint: 'Свёрток Дня 3 (27 дек)',
+        codeWord: 'СКАЗКА',
+        vaultDigit: '5',
+        hints: [
+          'Фонарики и сковородка — у самой длинноволосой; вилка вместо расчёски — под водой.',
+          'Роза под колпаком принадлежит Белль, а хрустальная туфелька теряется ровно в полночь у Золушки.'
+        ],
+        dossiers: [
+          { id: 'd1', icon: 'lantern', clue: 'Золотой фонарик и подозрительная чугунная сковородка', answer: 'Рапунцель', options: ['Рапунцель', 'Аврора', 'Белль', 'Мерида'] },
+          { id: 'd2', icon: 'rose', clue: 'Алая роза под стеклянным колпаком и старая книга', answer: 'Белль', options: ['Белоснежка', 'Белль', 'Тиана', 'Золушка'] },
+          { id: 'd3', icon: 'fork', clue: 'Серебряная вилка, изъятая вместо расчёски', answer: 'Ариэль', options: ['Жасмин', 'Мулан', 'Ариэль', 'Покахонтас'] },
+          { id: 'd4', icon: 'slipper', clue: 'Одинокая хрустальная туфелька, найденная в 00:00', answer: 'Золушка', options: ['Золушка', 'Рапунцель', 'Эльза', 'Ариэль'] }
+        ]
+      },
+      {
+        day: 4,
+        title: 'Ночной след в ультрафиолете',
+        subtitle: 'УФ-спектр и шифр-слово',
+        teaserLocked: 'Экватор расследования: невидимые чернила проявятся только под лучом ультрафиолета…',
+        story: 'В четвёртом деле улики написаны невидимыми чернилами. Переключай тёплый свет и УФ-лампу, найди на столе 4 метки с короной ①–④ (игнорируй обманки) и собери из слогов секретное слово.',
+        mechanic: 'uv',
+        giftHint: 'Свёрток Дня 4 (28 дек)',
+        codeWord: 'СИЯНИЕ',
+        vaultDigit: '9',
+        hints: [
+          'Включи «Тёплый свет», чтобы увидеть предметы на столе: зеркало, свеча, конверт и лента — рядом с ними прячутся метки с короной.',
+          'Красные записи — обманки. Нажми «Импульс УФ-радара», а затем собери слоги строго по номерам ① → ② → ③ → ④.'
+        ],
+        wordAnswer: 'СНЕЖИНКА',
+        syllableOrder: ['ИН', 'КА', 'СН', 'ЕЖ'],
+        marks: [
+          { id: 'm1', order: 1, syllable: 'СН', label: '① СН', x: 0.21, y: 0.28 },
+          { id: 'm2', order: 2, syllable: 'ЕЖ', label: '② ЕЖ', x: 0.78, y: 0.26 },
+          { id: 'm3', order: 3, syllable: 'ИН', label: '③ ИН', x: 0.24, y: 0.74 },
+          { id: 'm4', order: 4, syllable: 'КА', label: '④ КА', x: 0.76, y: 0.72 },
+          { id: 'f1', decoy: true, label: '✖ НЕ ТО: ТАПОК', x: 0.50, y: 0.21 },
+          { id: 'f2', decoy: true, label: '✖ МИМО: КОТЛЕТА', x: 0.50, y: 0.79 }
+        ]
+      },
+      {
+        day: 5,
+        title: 'Перехваченная шифровка',
+        subtitle: 'Латунный ротор и акростих',
+        teaserLocked: 'Латунный шифровальный ротор перехватил телеграмму. Ключ к ней уже спрятан в вашем лете…',
+        story: 'Перехвачена зашифрованная телеграмма. Поверни латунное кольцо пальцем или кнопками, расшифруй текст и впиши спрятанный в нём пароль.',
+        mechanic: 'cipher',
+        giftHint: 'Свёрток Дня 5 (29 дек)',
+        codeWord: 'ЯБЛОКО',
+        vaultDigit: '3',
+        hints: [
+          'Вспомни День 2: вы начали встречаться 12 июня — значит сдвиг кольца +12. Выстави его и прочитай телеграмму.',
+          'Возьми первые буквы шести слов после двоеточия («Кто Агенту Рассказал Маршрут Архивной Находки») — получится слово из 6 букв.'
+        ]
+      },
+      {
+        day: 6,
+        title: 'Алиби домашнего круга',
+        subtitle: 'Допрос трёх свидетелей',
+        teaserLocked: 'Трое домашних свидетелей путаются в показаниях накануне новогодней ночи…',
+        story: 'Трое домашних свидетелей дают показания о пропавшем мягком свёртке. Открой досье каждого, найди прокол в алиби и нажми «Уличить!».',
+        mechanic: 'interrogation',
+        giftHint: 'Свёрток Дня 6 (30 дек)',
+        codeWord: 'ПЛЕД',
+        vaultDigit: '1',
+        hints: [
+          'Перечитай показания всех троих: двое действительно ничего не прячут.',
+          'Посмотри, кто сам проболтался про «подозрительно мягкий свёрток внутри».'
+        ],
+        suspects: [
+          {
+            id: 'kettle',
+            icon: 'kettle',
+            name: 'Чайник',
+            role: 'Свидетель с кухни',
+            quote: '«Я честный, свищу только по делу. В первый день видел новую кружку у приправ, а сегодня — ни одной улики.»',
+            guilty: false,
+            alibiNote: 'Алиби железное: внутри только вода и лёгкий пар.'
+          },
+          {
+            id: 'washer',
+            icon: 'washer',
+            name: 'Стиральная машина',
+            role: 'Подозреваемая из ванной',
+            quote: '«Клянусь барабаном, я вообще не запускалась! И понятия не имею, откуда у меня внутри этот подозрительно мягкий свёрток… ой.»',
+            guilty: true,
+            alibiNote: 'Проговорилась прямо в протоколе!'
+          },
+          {
+            id: 'fridge',
+            icon: 'fridge',
+            name: 'Холодильник',
+            role: 'Свидетель-молчун',
+            quote: '«У меня всё строго по полкам: мандарины, сыр и новогодние запасы. Ничего пушистого не прятал.»',
+            guilty: false,
+            alibiNote: 'Алиби подтверждено: температура в норме, свёртков нет.'
+          }
+        ]
+      },
+      {
+        day: 7,
+        title: 'Сейф пропавшей короны',
+        subtitle: 'Часовой замок и созвездие 31 декабря',
+        teaserLocked: 'Часовой сейф полуночи и семь звёзд на новогоднем небе. Откроется только с шестью ключами…',
+        story: 'Финал расследования! Сначала введи 6 ключей на часовом сейфе, а затем соедини на полуночном небе 7 звёзд нашей новогодней истории в Созвездие Короны.',
+        mechanic: 'vault',
+        giftHint: 'Главный подарок 31 декабря',
+        codeWord: null,
+        vaultDigit: null,
+        hints: [
+          'Все 6 цифр записаны на бумажных бирках Дней 1–6 (и дублируются в «Блокноте» сверху).',
+          'После ввода 6 цифр соедини пальцем или нажатиями звёзды по порядку: 1 → 2 → 3 → 4 → 5 → 6 → 7.'
+        ],
+        stars: [
+          { num: 1, x: 0.16, y: 0.68, memory: 'Звезда 1 · 25 дек — Тёплое начало квеста' },
+          { num: 2, x: 0.12, y: 0.30, memory: 'Звезда 2 · 12 июня и наш солнечный Равай Бич' },
+          { num: 3, x: 0.34, y: 0.48, memory: 'Звезда 3 · Сказочный архив принцесс' },
+          { num: 4, x: 0.50, y: 0.18, memory: 'Звезда 4 · Тайна полуночного спектра' },
+          { num: 5, x: 0.66, y: 0.48, memory: 'Звезда 5 · Тайна перехваченной шифровки' },
+          { num: 6, x: 0.88, y: 0.30, memory: 'Звезда 6 · Самый уютный зимний вечер' },
+          { num: 7, x: 0.84, y: 0.68, memory: 'Звезда 7 · 31 декабря — Корона для Насти!' }
+        ]
+      }
+    ];
+
+    function normalizeText(str) {
+      return String(str || '').trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+    }
+
+    function normalizeCode(str) {
+      return String(str || '').trim().toUpperCase().replace(/Ё/g, 'Е').replace(/[^А-ЯA-Z0-9]/g, '');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function encodeCfgHash(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function decodeCfgHash(str) {
+      try {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const parsed = JSON.parse(new TextDecoder().decode(bytes));
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadState() {
+      const fresh = {
+        authenticated: false,
+        detectiveName: 'Настя',
+        soundOn: true,
+        testMode: false,
+        oathTaken: false,
+        solved: {},
+        codesEntered: {},
+        hintLevel: {},
+        vaultStage2: false,
+        vaultSlots: ['', '', '', '', '', ''],
+        config: {
+          startDate: DEFAULT_CONFIG.startDate,
+          stashes: DEFAULT_CONFIG.stashes.slice(),
+          finalLetter: DEFAULT_CONFIG.finalLetter
+        }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            fresh.authenticated = !!parsed.authenticated;
+            fresh.soundOn = parsed.soundOn !== false;
+            fresh.testMode = !!parsed.testMode;
+            fresh.oathTaken = !!parsed.oathTaken;
+            fresh.solved = parsed.solved && typeof parsed.solved === 'object' ? parsed.solved : {};
+            fresh.codesEntered = parsed.codesEntered && typeof parsed.codesEntered === 'object' ? parsed.codesEntered : {};
+            fresh.hintLevel = parsed.hintLevel && typeof parsed.hintLevel === 'object' ? parsed.hintLevel : {};
+            fresh.vaultStage2 = !!parsed.vaultStage2;
+            if (Array.isArray(parsed.vaultSlots) && parsed.vaultSlots.length === 6) {
+              fresh.vaultSlots = parsed.vaultSlots.map(v => (/^\d$/.test(String(v)) ? String(v) : ''));
+            }
+            fresh.config = {
+              startDate: (parsed.config && /^\d{4}-\d{2}-\d{2}$/.test(parsed.config.startDate)) ? parsed.config.startDate : DEFAULT_CONFIG.startDate,
+              stashes: (parsed.config && Array.isArray(parsed.config.stashes) && parsed.config.stashes.length === 7)
+                ? parsed.config.stashes.map((s, i) => {
+                    const val = String(s || DEFAULT_CONFIG.stashes[i]);
+                    if (i === 0 && val === 'На кухне — там, где живут чашки, чай и какао (в шкафчике рядом с чайником).') {
+                      return DEFAULT_CONFIG.stashes[0];
+                    }
+                    if (i === 6 && val.includes('бархатную шкатулку')) {
+                      return DEFAULT_CONFIG.stashes[6];
+                    }
+                    return val;
+                  })
+                : DEFAULT_CONFIG.stashes.slice(),
+              finalLetter: (parsed.config && typeof parsed.config.finalLetter === 'string' && parsed.config.finalLetter.trim())
+                ? ((parsed.config.finalLetter.includes('связывала мотивы') || parsed.config.finalLetter.includes('пустую бархатную шкатулку'))
+                    ? DEFAULT_CONFIG.finalLetter
+                    : parsed.config.finalLetter)
+                : DEFAULT_CONFIG.finalLetter
+            };
+          }
+        }
+      } catch (e) {}
+      return fresh;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    const state = loadState();
+
+    function applyHashConfig() {
+      try {
+        const h = window.location.hash || '';
+        const match = h.match(/cfg=([A-Za-z0-9\-_]+)/);
+        if (!match) return;
+        const decoded = decodeCfgHash(match[1]);
+        if (!decoded) return;
+        if (typeof decoded.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(decoded.startDate)) {
+          state.config.startDate = decoded.startDate;
+        }
+        if (Array.isArray(decoded.stashes) && decoded.stashes.length === 7) {
+          state.config.stashes = decoded.stashes.map((s, i) => String(s || DEFAULT_CONFIG.stashes[i]));
+        }
+        if (typeof decoded.finalLetter === 'string' && decoded.finalLetter.trim()) {
+          state.config.finalLetter = decoded.finalLetter;
+        }
+        state.testMode = false;
+        saveState();
+      } catch (e) {}
+    }
+    applyHashConfig();
+
+    const isDemoUrl = new URLSearchParams(window.location.search).get('demo') === DIRECTOR_PIN;
+    function isDirectorActive() {
+      return !!(state.testMode || isDemoUrl);
+    }
+
+    function parseLocalDate(isoYmd) {
+      const parts = String(isoYmd || DEFAULT_CONFIG.startDate).split('-').map(Number);
+      return new Date(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 25, 0, 0, 0, 0);
+    }
+
+    function getDayDate(dayNum) {
+      const base = parseLocalDate(state.config.startDate);
+      return new Date(base.getFullYear(), base.getMonth(), base.getDate() + (dayNum - 1), 0, 0, 0, 0);
+    }
+
+    const MONTHS_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    function formatShortDate(dt) {
+      return dt.getDate() + ' ' + MONTHS_GEN[dt.getMonth()];
+    }
+
+    function isDateUnlocked(dayNum) {
+      if (isDirectorActive()) return true;
+      return Date.now() >= getDayDate(dayNum).getTime();
+    }
+
+    function isPrevCodeEntered(dayNum) {
+      if (dayNum === 1 || isDirectorActive()) return true;
+      return !!state.codesEntered[dayNum - 1];
+    }
+
+    function getDayStatus(dayNum) {
+      if (state.solved[dayNum]) return 'solved';
+      if (!isDateUnlocked(dayNum)) return 'sealed';
+      if (!isPrevCodeEntered(dayNum)) return 'code';
+      return 'open';
+    }
+
+    // Web Audio Synthesizer
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try { audioCtx = new AC(); } catch (e) { return null; }
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type, vol, delay) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.055, now + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (dur || 0.22));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + (dur || 0.22) + 0.03);
+      } catch (e) {}
+    }
+
+    const STAR_NOTES = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 1046.5];
+    const sfx = {
+      click() { playTone(400, 0.05, 'triangle', 0.028); },
+      tick() { playTone(560, 0.04, 'sine', 0.024); },
+      star(idx) { playTone(STAR_NOTES[idx % STAR_NOTES.length], 0.32, 'sine', 0.055); },
+      match() {
+        playTone(523.25, 0.2, 'triangle', 0.05, 0);
+        playTone(659.25, 0.26, 'sine', 0.05, 0.065);
+      },
+      wrong() {
+        playTone(195, 0.15, 'triangle', 0.042, 0);
+        playTone(155, 0.2, 'triangle', 0.038, 0.085);
+      },
+      solve() {
+        [392.0, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, 0.42, i < 2 ? 'triangle' : 'sine', 0.055, i * 0.075));
+      },
+      vaultOpen() {
+        [261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 0.9, i % 2 === 0 ? 'triangle' : 'sine', 0.058, i * 0.07);
+        });
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    // Golden FX Particles
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let fxParticles = [];
+    let fxAnimId = null;
+
+    function resizeFx() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+
+    function burstGold(count, continuousSnow) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < count; i++) {
+        fxParticles.push({
+          x: continuousSnow ? Math.random() * w : w * 0.5 + (Math.random() - 0.5) * 160,
+          y: continuousSnow ? -20 - Math.random() * 160 : h * 0.42,
+          vx: continuousSnow ? (Math.random() - 0.5) * 1.1 : (Math.random() - 0.5) * 8.4,
+          vy: continuousSnow ? 1.1 + Math.random() * 2.0 : -3.8 - Math.random() * 7.8,
+          r: continuousSnow ? 1.8 + Math.random() * 2.8 : 2 + Math.random() * 3.8,
+          life: 1,
+          decay: continuousSnow ? 0.0022 + Math.random() * 0.0018 : 0.012 + Math.random() * 0.009,
+          color: Math.random() > 0.34 ? '#fae0a8' : (Math.random() > 0.5 ? '#ffffff' : '#e05868'),
+          snow: !!continuousSnow
+        });
+      }
+      if (!fxAnimId) tickFx();
+    }
+
+    function tickFx() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fxCtx.clearRect(0, 0, w, h);
+      fxParticles = fxParticles.filter(p => p.life > 0 && p.y < h + 30);
+      for (const p of fxParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (!p.snow) p.vy += 0.16;
+        p.life -= p.decay;
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      fxAnimId = fxParticles.length > 0 ? requestAnimationFrame(tickFx) : null;
+    }
+
+    function getCodesCount() {
+      let c = 0;
+      for (let d = 1; d <= 6; d++) if (state.codesEntered[d]) c++;
+      return c;
+    }
+
+    function getSolvedCount() {
+      return CHAPTERS.filter(ch => state.solved[ch.day]).length;
+    }
+
+    function updateHeader() {
+      const codesCount = getCodesCount();
+      const solvedCount = getSolvedCount();
+      document.getElementById('topbarClues').textContent = 'Ключей: ' + codesCount + ' / 6';
+      const footerEl = document.getElementById('footerCodesCount');
+      if (footerEl) footerEl.textContent = String(codesCount);
+      document.getElementById('nbDot').classList.toggle('on', solvedCount > 0 || codesCount > 0);
+      document.getElementById('soundIconOn').style.display = state.soundOn ? '' : 'none';
+      document.getElementById('soundIconOff').style.display = state.soundOn ? 'none' : '';
+      document.getElementById('boardTestBanner').style.display = isDirectorActive() ? 'flex' : 'none';
+      const fillBannerBtn = document.getElementById('demoFillTagsBannerBtn');
+      if (fillBannerBtn) {
+        fillBannerBtn.textContent = codesCount === 6 ? '6/6 бирок вписаны ✓' : 'Заполнить 6 бирок';
+      }
+    }
+
+    // Screen Lifecycle
+    let activeChapter = null;
+    let threadResizeHandler = null;
+    let chapterCleanup = null;
+
+    function cleanupChapterListeners() {
+      if (threadResizeHandler) {
+        window.removeEventListener('resize', threadResizeHandler);
+        threadResizeHandler = null;
+      }
+      if (chapterCleanup) {
+        chapterCleanup();
+        chapterCleanup = null;
+      }
+    }
+
+    function showScreen(id) {
+      cleanupChapterListeners();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      sfx.click();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) closeModal(bg.id);
+      });
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateHeader();
+      if (state.soundOn) sfx.click();
+      showToast(state.soundOn ? 'Звук включён' : 'Звук выключен');
+    });
+
+    // Demo helper: fill all 6 tags at once for easy testing
+    function fillAllDemoTags() {
+      for (let d = 1; d <= 6; d++) state.codesEntered[d] = true;
+      saveState();
+      updateHeader();
+      sfx.match();
+      renderNotebook();
+      renderBoard();
+      if (activeChapter) renderChapter(activeChapter);
+      showToast('Все 6 бирок заполнены в Блокноте (7-2-5-9-3-1)');
+    }
+
+    document.getElementById('demoFillTagsBannerBtn').addEventListener('click', fillAllDemoTags);
+    document.getElementById('nbDemoFillBtn').addEventListener('click', fillAllDemoTags);
+
+    // Notebook 2.0 Renderer (shows BOTH solved chapters/stashes AND entered tag digits!)
+    function renderNotebook() {
+      document.getElementById('nbDemoBar').style.display = (isDirectorActive() && getCodesCount() < 6) ? 'flex' : 'none';
+
+      const strip = document.getElementById('nbKeyStrip');
+      strip.innerHTML = '';
+      for (let d = 1; d <= 6; d++) {
+        const ch = CHAPTERS[d - 1];
+        const tagged = !!state.codesEntered[d];
+        const pill = document.createElement('div');
+        pill.className = 'key-pill' + (tagged ? ' known' : '');
+        pill.innerHTML = '<span>Д' + d + '</span><strong>' + (tagged ? ch.vaultDigit : '?') + '</strong>';
+        strip.appendChild(pill);
+      }
+
+      const list = document.getElementById('notebookList');
+      list.innerHTML = '';
+      for (let d = 1; d <= 6; d++) {
+        const ch = CHAPTERS[d - 1];
+        const isSolved = !!state.solved[d];
+        const isTagged = !!state.codesEntered[d];
+        const stashText = state.config.stashes[d - 1] || DEFAULT_CONFIG.stashes[d - 1];
+
+        const card = document.createElement('div');
+        card.className = 'nb-card' + (isTagged ? ' is-tagged' : (isSolved ? ' is-solved' : ''));
+
+        const statusBadge = isTagged
+          ? '<span class="status-badge status-solved">Ключ #' + d + ': ' + ch.vaultDigit + '</span>'
+          : (isSolved
+              ? '<span class="status-badge status-open">Дело раскрыто ✓</span>'
+              : '<span class="status-badge status-sealed">' + formatShortDate(getDayDate(d)) + '</span>');
+
+        let bodyHtml =
+          '<div class="nb-card-top">' +
+            '<span class="nb-day-title">День ' + d + ' · ' + escapeHtml(ch.title) + '</span>' +
+            statusBadge +
+          '</div>';
+
+        if (isSolved) {
+          bodyHtml += '<div class="nb-stash-note">Тайник: ' + escapeHtml(stashText) + '</div>';
+        } else {
+          bodyHtml += '<div class="muted" style="font-size:11.5px;">Пройди мини-игру Дня ' + d + ', чтобы сохранить сюда адрес тайника.</div>';
+        }
+
+        bodyHtml +=
+          '<div class="nb-tag-row">' +
+            '<span style="color:' + (isTagged ? 'var(--emerald-bright)' : 'var(--text-muted)') + ';">' +
+              (isTagged ? ('Бирка: ' + ch.codeWord) : 'Бирка из подарка: не введена') +
+            '</span>' +
+            '<span style="color:' + (isTagged ? 'var(--gold-bright)' : 'var(--text-dim)') + '; font-weight:700;">' +
+              (isTagged ? ('Сейф → ' + ch.vaultDigit) : 'Цифра: ?') +
+            '</span>' +
+          '</div>';
+
+        card.innerHTML = bodyHtml;
+        list.appendChild(card);
+      }
+      document.getElementById('nbCodeFeedback').textContent = '';
+    }
+
+    document.getElementById('openNotebookBtn').addEventListener('click', () => {
+      renderNotebook();
+      openModal('notebookModal');
+    });
+
+    function trySubmitTagCode(rawInput, targetDayOpt) {
+      const norm = normalizeCode(rawInput);
+      if (!norm) return { ok: false, msg: 'Сначала впиши слово с бумажной бирки.' };
+
+      if (!isDirectorActive() && !isDateUnlocked(1)) {
+        sfx.wrong();
+        return { ok: false, msg: 'Операция стартует ' + formatShortDate(getDayDate(1)) + ' в 00:00 — первая бирка ждёт тебя в первом подарке!' };
+      }
+
+      if (targetDayOpt) {
+        if (!isDirectorActive() && !isDateUnlocked(targetDayOpt)) {
+          sfx.wrong();
+          return { ok: false, msg: 'Этот день откроется ' + formatShortDate(getDayDate(targetDayOpt)) + ' в полночь.' };
+        }
+        const ch = CHAPTERS[targetDayOpt - 1];
+        if (ch && ch.codeWord && normalizeCode(ch.codeWord) === norm) {
+          state.codesEntered[targetDayOpt] = true;
+          saveState();
+          updateHeader();
+          sfx.match();
+          return { ok: true, day: targetDayOpt, ch, msg: 'Принято! Ключ сейфа #' + targetDayOpt + ' — цифра ' + ch.vaultDigit };
+        }
+        sfx.wrong();
+        return { ok: false, msg: 'Не подходит к бирке Дня ' + targetDayOpt + '. Сверь слово на карточке.' };
+      }
+
+      const found = CHAPTERS.find(c => c.codeWord && normalizeCode(c.codeWord) === norm);
+      if (found) {
+        if (!isDirectorActive() && !isDateUnlocked(found.day)) {
+          sfx.wrong();
+          return { ok: false, msg: 'Бирка Дня ' + found.day + ' станет активна только с ' + formatShortDate(getDayDate(found.day)) + '!' };
+        }
+        state.codesEntered[found.day] = true;
+        saveState();
+        updateHeader();
+        sfx.match();
+        return { ok: true, day: found.day, ch: found, msg: 'Бирка Дня ' + found.day + ' сохранена! Цифра сейфа #' + found.day + ' — ' + found.vaultDigit };
+      }
+      sfx.wrong();
+      return { ok: false, msg: 'Такого секретного слова нет среди 6 бирок. Попробуй ещё раз.' };
+    }
+
+    document.getElementById('nbCodeSubmitBtn').addEventListener('click', () => {
+      const inp = document.getElementById('nbCodeInput');
+      const res = trySubmitTagCode(inp.value);
+      if (res.ok) {
+        inp.value = '';
+        renderNotebook();
+        renderBoard();
+        if (activeChapter) renderChapter(activeChapter);
+      }
+      const fb = document.getElementById('nbCodeFeedback');
+      fb.className = 'feedback-line' + (res.ok ? ' ok' : '');
+      fb.textContent = res.msg;
+    });
+
+    // Secret Director Trigger
+    const sealBtn = document.getElementById('sealSecretBtn');
+    let tapCount = 0;
+    let tapResetTimer = null;
+    let holdTimer = null;
+    let pinBuf = '';
+
+    function triggerPinModal() {
+      pinBuf = '';
+      updatePinDots();
+      document.getElementById('pinFeedback').textContent = '';
+      openModal('pinModal');
+    }
+
+    sealBtn.addEventListener('pointerdown', () => {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        tapCount = 0;
+        triggerPinModal();
+      }, 1200);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
+      sealBtn.addEventListener(ev, () => clearTimeout(holdTimer));
+    });
+    sealBtn.addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapResetTimer);
+      if (tapCount >= 3 && tapCount < 5) {
+        sealBtn.classList.add('pulse');
+        setTimeout(() => sealBtn.classList.remove('pulse'), 180);
+      }
+      if (tapCount >= 5) {
+        tapCount = 0;
+        triggerPinModal();
+        return;
+      }
+      tapResetTimer = setTimeout(() => { tapCount = 0; }, 2500);
+    });
+
+    function updatePinDots() {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < pinBuf.length));
+    }
+
+    document.getElementById('pinKeypad').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-key]');
+      if (!btn) return;
+      const k = btn.dataset.key;
+      const fb = document.getElementById('pinFeedback');
+      fb.textContent = '';
+      if (k === 'C') { pinBuf = ''; updatePinDots(); sfx.tick(); return; }
+      if (k === 'B') { pinBuf = pinBuf.slice(0, -1); updatePinDots(); sfx.tick(); return; }
+      if (pinBuf.length < 4) { pinBuf += k; updatePinDots(); sfx.tick(); }
+      if (pinBuf.length === 4) {
+        if (pinBuf === DIRECTOR_PIN) {
+          sfx.match();
+          closeModal('pinModal');
+          openDirectorPanel();
+        } else {
+          sfx.wrong();
+          fb.textContent = 'Неверный PIN';
+          document.getElementById('pinDots').classList.add('shake');
+          setTimeout(() => document.getElementById('pinDots').classList.remove('shake'), 360);
+          pinBuf = '';
+          setTimeout(updatePinDots, 180);
+        }
+      }
+    });
+
+    function openDirectorPanel() {
+      const sw = document.getElementById('testModeSwitch');
+      sw.classList.toggle('on', state.testMode);
+      sw.setAttribute('aria-checked', String(state.testMode));
+      document.getElementById('cfgStartDate').value = state.config.startDate;
+      document.getElementById('cfgFinalLetter').value = state.config.finalLetter;
+      document.getElementById('shareLinkPreview').style.display = 'none';
+      document.getElementById('resetConfirmRow').style.display = 'none';
+
+      const list = document.getElementById('stashesEditorList');
+      list.innerHTML = '';
+      CHAPTERS.forEach((ch, idx) => {
+        const wrap = document.createElement('div');
+        wrap.innerHTML =
+          '<label class="form-label" for="stashEd' + idx + '">День ' + ch.day + ' · ' + escapeHtml(ch.giftHint) + '</label>' +
+          '<textarea class="field-textarea" id="stashEd' + idx + '" style="min-height:58px; font-size:13px;"></textarea>';
+        wrap.querySelector('textarea').value = state.config.stashes[idx];
+        list.appendChild(wrap);
+      });
+
+      const ct = document.getElementById('cheatTable');
+      let rows = '<thead><tr><th>Д</th><th>Подарок</th><th>Бирка</th><th>#</th></tr></thead><tbody>';
+      CHAPTERS.forEach((ch) => {
+        rows += '<tr><td><strong>' + ch.day + '</strong></td><td>' + escapeHtml(ch.giftHint) + '</td>' +
+          '<td style="font-family:var(--font-mono); color:var(--gold-bright);">' + (ch.codeWord || '—') + '</td>' +
+          '<td style="font-family:var(--font-mono); color:var(--emerald-bright);">' + (ch.vaultDigit || '725931') + '</td></tr>';
+      });
+      rows += '</tbody>';
+      ct.innerHTML = rows;
+
+      openModal('directorModal');
+    }
+
+    document.querySelectorAll('[data-dtab]').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const name = tabBtn.dataset.dtab;
+        document.querySelectorAll('[data-dtab]').forEach(b => b.classList.toggle('active', b === tabBtn));
+        document.querySelectorAll('.dtab-pane').forEach(p => {
+          p.style.display = (p.id === 'dtab-' + name) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('testModeSwitch').addEventListener('click', () => {
+      state.testMode = !state.testMode;
+      saveState();
+      const sw = document.getElementById('testModeSwitch');
+      sw.classList.toggle('on', state.testMode);
+      sw.setAttribute('aria-checked', String(state.testMode));
+      updateHeader();
+      renderBoard();
+      showToast(state.testMode ? 'Тестовый режим включён' : 'Обычный режим (по датам и кодам)');
+    });
+
+    document.getElementById('quickExitTestBtn').addEventListener('click', openDirectorPanel);
+
+    document.getElementById('saveDirectorBtn').addEventListener('click', () => {
+      const val = document.getElementById('cfgStartDate').value;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        state.config.startDate = val;
+        saveState();
+        renderBoard();
+        showToast('Дата старта сохранена: ' + val);
+      }
+    });
+
+    document.getElementById('saveStashesBtn').addEventListener('click', () => {
+      for (let i = 0; i < 7; i++) {
+        const el = document.getElementById('stashEd' + i);
+        if (el) state.config.stashes[i] = el.value.trim() || DEFAULT_CONFIG.stashes[i];
+      }
+      const fl = document.getElementById('cfgFinalLetter').value.trim();
+      state.config.finalLetter = fl || DEFAULT_CONFIG.finalLetter;
+      saveState();
+      if (activeChapter) renderChapter(activeChapter);
+      showToast('Тайники и письмо обновлены');
+    });
+
+    document.getElementById('copyShareLinkBtn').addEventListener('click', async () => {
+      const startEl = document.getElementById('cfgStartDate');
+      if (startEl && /^\d{4}-\d{2}-\d{2}$/.test(startEl.value)) state.config.startDate = startEl.value;
+      for (let i = 0; i < 7; i++) {
+        const el = document.getElementById('stashEd' + i);
+        if (el && el.value.trim()) state.config.stashes[i] = el.value.trim();
+      }
+      const fl = document.getElementById('cfgFinalLetter');
+      if (fl && fl.value.trim()) state.config.finalLetter = fl.value.trim();
+      saveState();
+
+      const payload = {
+        startDate: state.config.startDate,
+        stashes: state.config.stashes,
+        finalLetter: state.config.finalLetter
+      };
+      const base = window.location.href.split(/[?#]/)[0];
+      const url = base + '#cfg=' + encodeCfgHash(payload);
+      const prev = document.getElementById('shareLinkPreview');
+      prev.value = url;
+      prev.style.display = 'block';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          showToast('Ссылка для Насти скопирована!');
+        } else {
+          prev.select();
+          document.execCommand('copy');
+          showToast('Скопируй готовую ссылку из поля ниже');
+        }
+      } catch (e) {
+        showToast('Ссылка готова в поле ниже');
+      }
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      document.getElementById('resetConfirmRow').style.display = 'block';
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetConfirmRow').style.display = 'none';
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.solved = {};
+      state.codesEntered = {};
+      state.hintLevel = {};
+      state.oathTaken = false;
+      state.vaultStage2 = false;
+      state.vaultSlots = ['', '', '', '', '', ''];
+      saveState();
+      updateHeader();
+      renderBoard();
+      renderNotebook();
+      document.getElementById('resetConfirmRow').style.display = 'none';
+      if (activeChapter) renderChapter(activeChapter);
+      showToast('Прогресс полностью очищен');
+    });
+
+    // Welcome Form
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      getAudioCtx();
+      const input = document.getElementById('detectiveNameInput');
+      const fb = document.getElementById('loginFeedback');
+      if (ACCEPTED_NAMES.includes(normalizeText(input.value))) {
+        state.authenticated = true;
+        state.detectiveName = 'Настя';
+        saveState();
+        sfx.solve();
+        burstGold(36, false);
+        renderBoard();
+        showScreen('screenBoard');
+      } else {
+        sfx.wrong();
+        fb.textContent = 'Доступ только для главного детектива. Подсказка: её зовут Настя.';
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 360);
+      }
+    });
+
+    document.getElementById('backToBoardBtn').addEventListener('click', () => {
+      activeChapter = null;
+      sfx.click();
+      renderBoard();
+      showScreen('screenBoard');
+    });
+
+    // Pre-Launch Prologue & Live Countdown to Day 1 Midnight
+    let demoForcePrologue = false;
+    let countdownInterval = null;
+
+    const demoPrologueBtn = document.getElementById('demoTogglePrologueBtn');
+    if (demoPrologueBtn) {
+      demoPrologueBtn.addEventListener('click', () => {
+        demoForcePrologue = !demoForcePrologue;
+        demoPrologueBtn.textContent = demoForcePrologue ? 'Скрыть пролог' : 'Пролог 25 дек';
+        renderBoard();
+      });
+    }
+
+    function formatPad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function formatWaitLeft(targetDate) {
+      const diff = Math.max(0, targetDate.getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      if (d > 0) return d + ' дн. ' + h + ' ч. ' + m + ' мин.';
+      if (h > 0) return h + ' ч. ' + m + ' мин.';
+      return Math.max(1, m) + ' мин.';
+    }
+
+    function renderPrologueIfNeeded() {
+      const mount = document.getElementById('prologueMount');
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      const realLockedBeforeStart = Date.now() < getDayDate(1).getTime() && !isDirectorActive();
+      if (!realLockedBeforeStart && !demoForcePrologue) {
+        mount.style.display = 'none';
+        mount.innerHTML = '';
+        return;
+      }
+
+      mount.style.display = 'block';
+      const d1Str = formatShortDate(getDayDate(1));
+      mount.innerHTML =
+        '<div class="prologue-card">' +
+          '<div class="prologue-inner">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+              '<span class="eyebrow ruby">Секретный пролог</span>' +
+              '<span style="font-family:var(--font-mono); font-size:10px; color:var(--gold-bright);">СТАРТ ' + d1Str.toUpperCase() + ' В 00:00</span>' +
+            '</div>' +
+            '<h3 class="section-title" style="font-size:25px;">Настя, готовься к расследованию</h3>' +
+            '<p class="muted" style="margin:0; font-size:13.2px; line-height:1.5;">' +
+              'С 25 по 31 декабря ровно в полночь здесь будет вскрываться по одной секретной папке. Каждая разгаданная глава укажет на тайник прямо у нас дома, а внутри подарка тебя будет ждать бумажная бирка с ключом к следующему вечеру и цифрой от новогоднего сейфа.' +
+            '</p>' +
+            '<div class="countdown-grid" aria-label="Обратный отсчёт до открытия 1-го дня">' +
+              '<div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Дней</span></div>' +
+              '<div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Часов</span></div>' +
+              '<div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Минут</span></div>' +
+              '<div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Секунд</span></div>' +
+            '</div>' +
+            '<div class="oath-box' + (state.oathTaken ? ' done' : '') + '" id="oathBox">' +
+              (state.oathTaken
+                ? ('<div style="width:44px; height:44px; flex:0 0 44px; border-radius:50%; background:rgba(52,179,124,0.2); border:1px solid rgba(52,179,124,0.55); display:flex; align-items:center; justify-content:center; color:var(--emerald-bright);">' +
+                     '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>' +
+                   '</div>' +
+                   '<div style="flex:1; min-width:0;">' +
+                     '<div style="font-size:13px; font-weight:800; color:var(--emerald-bright);">Допуск №07-Н активирован ✓</div>' +
+                     '<div class="muted" style="font-size:11.8px; line-height:1.35; margin-top:2px;">Сохрани эту ссылку в избранном — возвращайся в полночь 25 декабря за первой уликой!</div>' +
+                   '</div>')
+                : ('<button type="button" class="oath-hold-btn" id="oathHoldBtn" aria-label="Удерживай печать, чтобы подтвердить допуск">' +
+                     '<svg class="oath-ring-svg" viewBox="0 0 60 60">' +
+                       '<circle cx="30" cy="30" r="27" fill="none" stroke="rgba(232,190,116,0.2)" stroke-width="2.5"/>' +
+                       '<circle id="oathProgressArc" cx="30" cy="30" r="27" fill="none" stroke="#fae0a8" stroke-width="3" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="170"/>' +
+                     '</svg>' +
+                     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9l4 4 4-7 4 7 4-4-2 9H6L4 9Z"/></svg>' +
+                   '</button>' +
+                   '<div style="flex:1; min-width:0;">' +
+                     '<div style="font-size:13px; font-weight:800; color:var(--text);">Подтверди готовность</div>' +
+                     '<div class="muted" style="font-size:11.8px; line-height:1.35; margin-top:2px;">Зажми и удерживай золотую корону 1,2 сек, чтобы принять дело №07-Н.</div>' +
+                   '</div>')) +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      function tickCountdown() {
+        const diff = getDayDate(1).getTime() - Date.now();
+        if (diff <= 0 && !demoForcePrologue) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          sfx.solve();
+          burstGold(48, false);
+          renderBoard();
+          return;
+        }
+        const safe = Math.max(0, diff);
+        const dEl = document.getElementById('cdDays');
+        const hEl = document.getElementById('cdHours');
+        const mEl = document.getElementById('cdMins');
+        const sEl = document.getElementById('cdSecs');
+        if (!dEl) return;
+        dEl.textContent = formatPad2(Math.floor(safe / 86400000));
+        hEl.textContent = formatPad2(Math.floor((safe % 86400000) / 3600000));
+        mEl.textContent = formatPad2(Math.floor((safe % 3600000) / 60000));
+        sEl.textContent = formatPad2(Math.floor((safe % 60000) / 1000));
+      }
+
+      tickCountdown();
+      countdownInterval = setInterval(tickCountdown, 1000);
+
+      const holdBtn = mount.querySelector('#oathHoldBtn');
+      if (holdBtn) {
+        const arc = mount.querySelector('#oathProgressArc');
+        let holdStart = 0;
+        let holdRaf = null;
+
+        function cancelHold() {
+          holdStart = 0;
+          if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+          if (arc) arc.setAttribute('stroke-dashoffset', '170');
+        }
+
+        function stepHold() {
+          if (!holdStart) return;
+          const prog = Math.min(1, (performance.now() - holdStart) / 1150);
+          if (arc) arc.setAttribute('stroke-dashoffset', (170 * (1 - prog)).toFixed(1));
+          if (prog >= 1) {
+            holdStart = 0;
+            state.oathTaken = true;
+            saveState();
+            sfx.vaultOpen();
+            burstGold(56, false);
+            showToast('Допуск детектива Насти активирован!');
+            renderPrologueIfNeeded();
+            return;
+          }
+          holdRaf = requestAnimationFrame(stepHold);
+        }
+
+        holdBtn.addEventListener('pointerdown', (e) => {
+          getAudioCtx();
+          sfx.tick();
+          holdStart = performance.now();
+          try { holdBtn.setPointerCapture(e.pointerId); } catch (_) {}
+          holdRaf = requestAnimationFrame(stepHold);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
+          holdBtn.addEventListener(ev, cancelHold);
+        });
+      }
+    }
+
+    // Board Renderer
+    function renderBoard() {
+      updateHeader();
+      renderPrologueIfNeeded();
+      const solvedCount = getSolvedCount();
+      document.getElementById('progressFill').style.transform = 'scaleX(' + (solvedCount / 7) + ')';
+      document.getElementById('progressText').textContent = solvedCount + ' / 7 глав';
+
+      const list = document.getElementById('daysList');
+      list.innerHTML = '';
+
+      CHAPTERS.forEach(ch => {
+        const status = getDayStatus(ch.day);
+        const dtStr = formatShortDate(getDayDate(ch.day));
+
+        const shell = document.createElement('div');
+        shell.className = 'day-card-shell is-' + status;
+
+        let badgeHtml = '';
+        let subText = ch.subtitle;
+        if (status === 'open') {
+          badgeHtml = '<span class="status-badge status-open">Открыто</span>';
+        } else if (status === 'code') {
+          badgeHtml = '<span class="status-badge status-code">Ждёт бирку Д' + (ch.day - 1) + '</span>';
+          subText = 'Введи секретное слово из подарка Дня ' + (ch.day - 1);
+        } else if (status === 'sealed') {
+          badgeHtml = '<span class="status-badge status-sealed">Откроется ' + dtStr + '</span>';
+          subText = 'Доступно с полуночи';
+        } else {
+          badgeHtml = '<span class="status-badge status-solved">Раскрыто ✓</span>';
+          if (ch.codeWord && !state.codesEntered[ch.day]) {
+            badgeHtml += '<span class="status-badge status-code">Впиши бирку</span>';
+          }
+        }
+
+        const iconSvg = status === 'solved'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>'
+          : (status === 'sealed' || status === 'code'
+              ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>');
+
+        shell.innerHTML =
+          '<button class="day-card" type="button" data-open-day="' + ch.day + '">' +
+            '<div class="day-num"><strong>0' + ch.day + '</strong><span>' + dtStr + '</span></div>' +
+            '<div class="day-body">' +
+              '<div class="day-meta">' + badgeHtml + '</div>' +
+              '<div class="day-title">' + escapeHtml(ch.title) + '</div>' +
+              '<div class="day-sub">' + escapeHtml(subText) + '</div>' +
+            '</div>' +
+            '<div class="day-arrow" aria-hidden="true">' + iconSvg + '</div>' +
+          '</button>';
+
+        shell.querySelector('button').addEventListener('click', () => {
+          sfx.click();
+          activeChapter = ch.day;
+          showScreen('screenChapter');
+          renderChapter(ch.day);
+        });
+
+        list.appendChild(shell);
+      });
+    }
+
+    function buildHintBlock(ch) {
+      const wrap = document.createElement('div');
+      wrap.className = 'hint-box';
+      const lvl = state.hintLevel[ch.day] || 0;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary btn-inline';
+      btn.style.alignSelf = 'flex-start';
+      btn.textContent = lvl === 0 ? 'Подсказка информатора' : (lvl === 1 ? 'Вторая подсказка (2/2)' : 'Обе подсказки открыты');
+      btn.disabled = lvl >= 2;
+      wrap.appendChild(btn);
+
+      for (let i = 0; i < lvl; i++) {
+        const card = document.createElement('div');
+        card.className = 'hint-card';
+        card.textContent = (i + 1) + '. ' + ch.hints[i];
+        wrap.appendChild(card);
+      }
+
+      btn.addEventListener('click', () => {
+        sfx.click();
+        state.hintLevel[ch.day] = Math.min(2, (state.hintLevel[ch.day] || 0) + 1);
+        saveState();
+        renderChapter(ch.day);
+      });
+      return wrap;
+    }
+
+    function buildRewardCard(ch) {
+      const wrap = document.createElement('div');
+      wrap.className = 'bezel emerald-glow reward-card';
+      const stashText = state.config.stashes[ch.day - 1] || DEFAULT_CONFIG.stashes[ch.day - 1];
+      const tagAlready = !!state.codesEntered[ch.day];
+
+      let innerHtml =
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+          '<span class="eyebrow emerald">Тайник обнаружен</span>' +
+          '<span class="stamp">Адрес в Блокноте ✓</span>' +
+        '</div>' +
+        '<h3 class="section-title" style="font-size:24px; margin-top:10px;">Ищи подарок здесь</h3>' +
+        '<div class="stash-box">' + escapeHtml(stashText) + '</div>';
+
+      if (ch.teaser) {
+        innerHtml += '<div style="margin-top:10px; font-family:var(--font-serif); font-style:italic; font-size:17.5px; color:var(--gold-bright);">«' + escapeHtml(ch.teaser) + '»</div>';
+      }
+
+      if (ch.day < 7) {
+        innerHtml += '<div class="tag-entry">';
+        if (tagAlready) {
+          innerHtml +=
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+              '<span style="font-size:13px; font-weight:700; color:var(--emerald-bright);">Бирка активирована: ' + ch.codeWord + '</span>' +
+              '<span class="stamp">Ключ сейфа #' + ch.day + ': ' + ch.vaultDigit + '</span>' +
+            '</div>' +
+            '<div class="muted" style="font-size:12.5px;">Цифра сохранена в Блокноте. Следующая глава: ' + formatShortDate(getDayDate(ch.day + 1)) + '.</div>';
+        } else {
+          innerHtml +=
+            '<label class="form-label" for="dayTagInput">Нашла подарок? Введи слово с бумажной бирки внутри</label>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<input class="field-input mono" id="dayTagInput" type="text" autocomplete="off" placeholder="СЕКРЕТНОЕ СЛОВО" />' +
+              '<button class="btn btn-primary plain btn-inline" id="dayTagBtn" type="button" style="flex:0 0 auto; min-height:46px;">Ок</button>' +
+            '</div>' +
+            (isDirectorActive()
+              ? '<button type="button" class="demo-chip" id="demoQuickTagBtn">Тест: подставить бирку «' + ch.codeWord + '» (цифра ' + ch.vaultDigit + ')</button>'
+              : '') +
+            '<div class="feedback-line" id="dayTagFeedback" style="min-height:18px; margin-top:0;"></div>';
+        }
+        innerHtml += '</div>';
+      } else {
+        innerHtml +=
+          '<div class="divider-line"></div>' +
+          '<span class="eyebrow">Новогоднее письмо</span>' +
+          '<div class="finale-letter">' + escapeHtml(state.config.finalLetter) + '</div>' +
+          '<div class="finale-sign">— Твой Никита</div>';
+      }
+
+      const core = document.createElement('div');
+      core.className = 'bezel-core warm-luxe';
+      core.innerHTML = innerHtml;
+      wrap.appendChild(core);
+
+      const tagBtn = core.querySelector('#dayTagBtn');
+      if (tagBtn) {
+        const submitFn = (val) => {
+          const fb = core.querySelector('#dayTagFeedback');
+          const res = trySubmitTagCode(val, ch.day);
+          fb.className = 'feedback-line' + (res.ok ? ' ok' : '');
+          fb.textContent = res.msg;
+          if (res.ok) {
+            burstGold(28, false);
+            renderChapter(ch.day);
+          }
+        };
+        tagBtn.addEventListener('click', () => submitFn(core.querySelector('#dayTagInput').value));
+        const quickBtn = core.querySelector('#demoQuickTagBtn');
+        if (quickBtn) quickBtn.addEventListener('click', () => submitFn(ch.codeWord));
+      }
+      return wrap;
+    }
+
+    function markSolved(dayNum, isGrandFinale) {
+      if (!state.solved[dayNum]) {
+        state.solved[dayNum] = true;
+        saveState();
+        updateHeader();
+        if (isGrandFinale) {
+          sfx.vaultOpen();
+          burstGold(95, true);
+          burstGold(65, false);
+        } else {
+          sfx.solve();
+          burstGold(38, false);
+        }
+      }
+    }
+
+    // Chapter Renderer
+    function renderChapter(dayNum) {
+      cleanupChapterListeners();
+      const ch = CHAPTERS[dayNum - 1];
+      const status = getDayStatus(dayNum);
+      const dtStr = formatShortDate(getDayDate(dayNum));
+      document.getElementById('chapterDayBadge').textContent = 'День ' + dayNum + ' · ' + dtStr;
+
+      const host = document.getElementById('chapterContent');
+      host.innerHTML = '';
+
+      if (status === 'sealed') {
+        const bezel = document.createElement('div');
+        bezel.className = 'bezel';
+        bezel.innerHTML =
+          '<div class="bezel-core warm-luxe" style="text-align:center;">' +
+            '<span class="eyebrow ruby">Досье запечатано</span>' +
+            '<h2 class="section-title" style="margin-top:10px;">' + escapeHtml(ch.title) + '</h2>' +
+            '<p style="margin:12px auto 10px; max-width:31ch; font-family:var(--font-serif); font-style:italic; font-size:18.5px; line-height:1.38; color:var(--gold-bright);">«' + escapeHtml(ch.teaserLocked || '') + '»</p>' +
+            '<p class="muted" style="margin:0 auto 16px; max-width:30ch; font-size:13px;">Откроется <strong>' + dtStr + ' в 00:00</strong> (осталось ~' + formatWaitLeft(getDayDate(dayNum)) + ').</p>' +
+            '<button class="btn btn-secondary btn-inline" type="button" id="sealedBackBtn">Вернуться к доске</button>' +
+          '</div>';
+        host.appendChild(bezel);
+        bezel.querySelector('#sealedBackBtn').addEventListener('click', () => {
+          renderBoard();
+          showScreen('screenBoard');
+        });
+        return;
+      }
+
+      if (status === 'code') {
+        const prev = CHAPTERS[dayNum - 2];
+        const bezel = document.createElement('div');
+        bezel.className = 'bezel';
+        bezel.innerHTML =
+          '<div class="bezel-core warm-luxe">' +
+            '<span class="eyebrow ruby">Нужен ключ с бирки</span>' +
+            '<h2 class="section-title" style="margin-top:10px;">' + escapeHtml(ch.title) + '</h2>' +
+            '<p class="muted" style="margin:8px 0 14px;">Чтобы открыть дело Дня ' + dayNum + ', введи секретное слово с бумажной бирки из подарка Дня ' + prev.day + '.</p>' +
+            '<label class="form-label" for="gateCodeInput">Слово с бирки Дня ' + prev.day + '</label>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<input class="field-input mono" id="gateCodeInput" type="text" autocomplete="off" placeholder="ВВЕДИ СЛОВО" />' +
+              '<button class="btn btn-primary plain btn-inline" id="gateCodeBtn" type="button" style="flex:0 0 auto; min-height:46px;">Открыть</button>' +
+            '</div>' +
+            '<div class="feedback-line" id="gateCodeFeedback"></div>' +
+          '</div>';
+        host.appendChild(bezel);
+        bezel.querySelector('#gateCodeBtn').addEventListener('click', () => {
+          const inp = bezel.querySelector('#gateCodeInput');
+          const fb = bezel.querySelector('#gateCodeFeedback');
+          const res = trySubmitTagCode(inp.value, prev.day);
+          if (res.ok) {
+            burstGold(26, false);
+            renderChapter(dayNum);
+          } else {
+            fb.textContent = res.msg;
+            inp.classList.add('shake');
+            setTimeout(() => inp.classList.remove('shake'), 360);
+          }
+        });
+        return;
+      }
+
+      const bezel = document.createElement('div');
+      bezel.className = 'bezel';
+      const core = document.createElement('div');
+      core.className = 'bezel-core';
+      core.innerHTML =
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+          '<span class="eyebrow">Глава 0' + dayNum + ' / 07</span>' +
+          (state.solved[dayNum] ? '<span class="stamp">Раскрыто ✓</span>' : '') +
+        '</div>' +
+        '<h2 class="section-title" style="margin-top:10px;">' + escapeHtml(ch.title) + '</h2>' +
+        '<p class="chapter-story">' + escapeHtml(ch.story) + '</p>' +
+        '<div id="puzzleMount" style="margin-top:15px;"></div>';
+
+      bezel.appendChild(core);
+      host.appendChild(bezel);
+
+      const mount = core.querySelector('#puzzleMount');
+      if (ch.mechanic === 'scratch') mountScratch(mount, ch);
+      else if (ch.mechanic === 'threads') mountThreads(mount, ch);
+      else if (ch.mechanic === 'princess') mountPrincess(mount, ch);
+      else if (ch.mechanic === 'uv') mountUV(mount, ch);
+      else if (ch.mechanic === 'cipher') mountCipher(mount, ch);
+      else if (ch.mechanic === 'interrogation') mountInterrogation(mount, ch);
+      else if (ch.mechanic === 'vault') mountVault(mount, ch);
+
+      core.appendChild(buildHintBlock(ch));
+
+      if (state.solved[dayNum]) {
+        host.appendChild(buildRewardCard(ch));
+      }
+    }
+
+    // ─── MECHANIC 1: Modern Metallic Scratch Card ─────────────────────
+    function mountScratch(mount, ch) {
+      const stash = state.config.stashes[0] || DEFAULT_CONFIG.stashes[0];
+      const already = !!state.solved[ch.day];
+
+      mount.innerHTML =
+        '<div class="scratch-stage">' +
+          '<div class="scratch-under">' +
+            '<span class="mono-tag">Координаты проявлены</span>' +
+            '<strong>' + escapeHtml(stash) + '</strong>' +
+          '</div>' +
+          '<canvas class="scratch-canvas' + (already ? ' done' : '') + '" id="scratchCanvas" aria-label="Стереть золотой воск"></canvas>' +
+        '</div>' +
+        '<div class="scratch-bar">' +
+          '<span id="scratchPct">Очищено: ' + (already ? 100 : 0) + '%</span>' +
+          '<button class="btn btn-secondary btn-inline" id="blowDustBtn" type="button" style="display:none; min-height:32px; padding:4px 12px; font-size:12px;">Сдуть остатки</button>' +
+        '</div>';
+
+      if (already) return;
+
+      const canvas = mount.querySelector('#scratchCanvas');
+      const pctEl = mount.querySelector('#scratchPct');
+      const blowBtn = mount.querySelector('#blowDustBtn');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(240, Math.floor(rect.width));
+      const h = Math.max(160, Math.floor(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#b88538');
+      grad.addColorStop(0.32, '#f1d494');
+      grad.addColorStop(0.62, '#c89443');
+      grad.addColorStop(1, '#7e521b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(28, 16, 8, 0.18)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w + h; i += 14) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h, h);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255, 248, 224, 0.5)';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+
+      ctx.fillStyle = '#26170b';
+      ctx.font = '700 18px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Проведи пальцем по золоту', w / 2, h / 2 - 3);
+      ctx.font = '700 10.5px monospace';
+      ctx.fillText('ЗАЩИТНЫЙ СЛОЙ · УЛИКА №01', w / 2, h / 2 + 19);
+
+      let drawing = false;
+      let finished = false;
+      let strokeCounter = 0;
+
+      function revealAll() {
+        if (finished) return;
+        finished = true;
+        canvas.classList.add('done');
+        pctEl.textContent = 'Очищено: 100%';
+        blowBtn.style.display = 'none';
+        markSolved(ch.day, false);
+        setTimeout(() => renderChapter(ch.day), 340);
+      }
+
+      function computePct() {
+        const img = ctx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < img.length; i += 16) {
+          total++;
+          if (img[i] < 128) cleared++;
+        }
+        const pct = Math.round((cleared / Math.max(1, total)) * 100);
+        pctEl.textContent = 'Очищено: ' + pct + '%';
+        if (pct >= 35 && !finished) blowBtn.style.display = 'inline-flex';
+        if (pct >= 55 && !finished) revealAll();
+      }
+
+      function scratchAt(clientX, clientY) {
+        const r = canvas.getBoundingClientRect();
+        const x = (clientX - r.left) * (w / r.width);
+        const y = (clientY - r.top) * (h / r.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 27, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+        strokeCounter++;
+        if (strokeCounter % 6 === 0) {
+          sfx.tick();
+          computePct();
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (finished) return;
+        drawing = true;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        scratchAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing || finished) return;
+        scratchAt(e.clientX, e.clientY);
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => {
+        canvas.addEventListener(ev, () => {
+          if (!drawing) return;
+          drawing = false;
+          computePct();
+        });
+      });
+
+      blowBtn.addEventListener('click', revealAll);
+    }
+
+    // ─── MECHANIC 2: Modern Dark-Glass Red Thread Board ───────────────
+    function mountThreads(mount, ch) {
+      const matched = {};
+      if (state.solved[ch.day]) ch.pairs.forEach(p => { matched[p.id] = true; });
+      let selectedLeft = null;
+      let selectedRight = null;
+
+      const board = document.createElement('div');
+      board.className = 'corkboard';
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'thread-svg');
+      board.appendChild(svg);
+
+      const grid = document.createElement('div');
+      grid.className = 'thread-grid';
+      const colL = document.createElement('div');
+      colL.className = 'thread-col';
+      const colR = document.createElement('div');
+      colR.className = 'thread-col';
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback-line';
+      fb.style.textAlign = 'center';
+      fb.style.marginTop = '10px';
+
+      function drawLines() {
+        const bRect = board.getBoundingClientRect();
+        svg.setAttribute('viewBox', '0 0 ' + Math.max(1, bRect.width) + ' ' + Math.max(1, bRect.height));
+        svg.innerHTML = '';
+        Object.keys(matched).forEach(pid => {
+          if (!matched[pid]) return;
+          const lEl = colL.querySelector('[data-id="' + pid + '"]');
+          const rEl = colR.querySelector('[data-id="' + pid + '"]');
+          if (!lEl || !rEl) return;
+          const lR = lEl.getBoundingClientRect();
+          const rR = rEl.getBoundingClientRect();
+          const x1 = lR.right - bRect.left - 11;
+          const y1 = lR.top - bRect.top + lR.height / 2;
+          const x2 = rR.left - bRect.left + 11;
+          const y2 = rR.top - bRect.top + rR.height / 2;
+          const mx = (x1 + x2) / 2;
+          const my = (y1 + y2) / 2 + 10;
+
+          const glow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          glow.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + mx + ' ' + my + ' ' + x2 + ' ' + y2);
+          glow.setAttribute('fill', 'none');
+          glow.setAttribute('stroke', 'rgba(224, 72, 88, 0.35)');
+          glow.setAttribute('stroke-width', '6');
+          glow.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(glow);
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + mx + ' ' + my + ' ' + x2 + ' ' + y2);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', '#eb4c5c');
+          path.setAttribute('stroke-width', '2.4');
+          path.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(path);
+
+          [[x1, y1], [x2, y2]].forEach(([px, py]) => {
+            const pin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            pin.setAttribute('cx', String(px));
+            pin.setAttribute('cy', String(py));
+            pin.setAttribute('r', '4.3');
+            pin.setAttribute('fill', '#e04858');
+            pin.setAttribute('stroke', '#fae0a8');
+            pin.setAttribute('stroke-width', '1.5');
+            svg.appendChild(pin);
+          });
+        });
+      }
+
+      function tryMatch() {
+        if (!selectedLeft || !selectedRight) return;
+        const lId = selectedLeft;
+        const rId = selectedRight;
+        if (lId === rId) {
+          matched[lId] = true;
+          sfx.match();
+          fb.className = 'feedback-line ok';
+          fb.textContent = 'Совпало! ' + Object.keys(matched).length + ' из ' + ch.pairs.length;
+          colL.querySelector('[data-id="' + lId + '"]').classList.add('matched');
+          colR.querySelector('[data-id="' + rId + '"]').classList.add('matched');
+          drawLines();
+          if (Object.keys(matched).length === ch.pairs.length) {
+            markSolved(ch.day, false);
+            setTimeout(() => renderChapter(ch.day), 380);
+          }
+        } else {
+          sfx.wrong();
+          fb.className = 'feedback-line';
+          fb.textContent = 'Мимо! Попробуй соединить иначе.';
+          [colL.querySelector('[data-id="' + lId + '"]'), colR.querySelector('[data-id="' + rId + '"]')].forEach(el => {
+            el.classList.add('shake');
+            setTimeout(() => el.classList.remove('shake'), 340);
+          });
+        }
+        selectedLeft = null;
+        selectedRight = null;
+        board.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+      }
+
+      ch.pairs.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pin-card left-item' + (matched[p.id] ? ' matched' : '');
+        b.dataset.id = p.id;
+        b.textContent = p.left;
+        b.addEventListener('click', () => {
+          if (matched[p.id]) return;
+          sfx.tick();
+          colL.querySelectorAll('.pin-card').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          selectedLeft = p.id;
+          tryMatch();
+        });
+        colL.appendChild(b);
+      });
+
+      ch.rightOrder.forEach(rid => {
+        const p = ch.pairs.find(x => x.id === rid);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pin-card right-item' + (matched[p.id] ? ' matched' : '');
+        b.dataset.id = p.id;
+        b.textContent = p.right;
+        b.addEventListener('click', () => {
+          if (matched[p.id]) return;
+          sfx.tick();
+          colR.querySelectorAll('.pin-card').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          selectedRight = p.id;
+          tryMatch();
+        });
+        colR.appendChild(b);
+      });
+
+      grid.appendChild(colL);
+      grid.appendChild(colR);
+      board.appendChild(grid);
+      mount.appendChild(board);
+      mount.appendChild(fb);
+
+      threadResizeHandler = drawLines;
+      window.addEventListener('resize', threadResizeHandler);
+      requestAnimationFrame(drawLines);
+    }
+
+    // ─── MECHANIC 3: Modern Princess Bento Cards ──────────────────────
+    function getPrincessIcon(name) {
+      if (name === 'lantern') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4h6l1 4H8l1-4Z"/><rect x="7" y="8" width="10" height="11" rx="3"/><path d="M12 11v5M10 22h4"/></svg>';
+      if (name === 'rose') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19h14M7 19V10a5 5 0 0 1 10 0v9"/><path d="M12 16v-4c0-1.5 1.5-2.5 2-2.5s.5 1.5-1 2.5"/></svg>';
+      if (name === 'fork') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v6a3 3 0 0 0 6 0V3M11 3v6M11 12v9"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 16c4 0 6-6 9-6l2 5c2.5 1 5.5.8 7 2v2H3v-3Z"/></svg>';
+    }
+
+    function mountPrincess(mount, ch) {
+      const done = {};
+      if (state.solved[ch.day]) ch.dossiers.forEach(d => { done[d.id] = true; });
+
+      const list = document.createElement('div');
+      list.className = 'dossier-list';
+      const fb = document.createElement('div');
+      fb.className = 'feedback-line';
+      fb.style.textAlign = 'center';
+
+      ch.dossiers.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'dossier-item' + (done[d.id] ? ' done' : '');
+        card.innerHTML =
+          '<div class="dossier-head">' +
+            '<div class="dossier-icon">' + getPrincessIcon(d.icon) + '</div>' +
+            '<div class="dossier-clue">' + escapeHtml(d.clue) + '</div>' +
+            (done[d.id] ? '<span class="stamp" style="font-size:9px; padding:2px 7px;">✓</span>' : '') +
+          '</div>' +
+          '<div class="choice-row"></div>';
+
+        const row = card.querySelector('.choice-row');
+        d.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-choice' + (done[d.id] && opt === d.answer ? ' correct' : '');
+          btn.textContent = opt;
+          btn.disabled = !!done[d.id];
+          btn.addEventListener('click', () => {
+            if (done[d.id]) return;
+            if (opt === d.answer) {
+              done[d.id] = true;
+              sfx.match();
+              btn.classList.add('correct');
+              card.classList.add('done');
+              row.querySelectorAll('button').forEach(x => { x.disabled = true; });
+              const head = card.querySelector('.dossier-head');
+              if (!head.querySelector('.stamp')) {
+                const st = document.createElement('span');
+                st.className = 'stamp';
+                st.style.cssText = 'font-size:9px; padding:2px 7px;';
+                st.textContent = '✓';
+                head.appendChild(st);
+              }
+              fb.className = 'feedback-line ok';
+              fb.textContent = 'Улика опознана: ' + d.answer + ' (' + Object.keys(done).length + ' / 4)';
+              if (Object.keys(done).length === ch.dossiers.length) {
+                markSolved(ch.day, false);
+                setTimeout(() => renderChapter(ch.day), 340);
+              }
+            } else {
+              sfx.wrong();
+              fb.className = 'feedback-line';
+              fb.textContent = 'Не похоже на «' + opt + '» — присмотрись к улике.';
+              btn.classList.add('shake');
+              setTimeout(() => btn.classList.remove('shake'), 340);
+            }
+          });
+          row.appendChild(btn);
+        });
+        list.appendChild(card);
+      });
+
+      mount.appendChild(list);
+      mount.appendChild(fb);
+    }
+
+    // ─── MECHANIC 4: UV Tabletop + Syllable Assembly ──────────────────
+    function mountUV(mount, ch) {
+      const realMarks = ch.marks.filter(m => !m.decoy);
+      const found = {};
+      if (state.solved[ch.day]) realMarks.forEach(m => { found[m.id] = true; });
+      const decoySeen = {};
+
+      let lampMode = 'uv';
+      let radarUntil = 0;
+      let chosenSyllables = state.solved[ch.day] ? realMarks.slice().sort((a, b) => a.order - b.order).map(m => m.syllable) : [];
+      let hoveringId = null;
+      let hoverStart = 0;
+      let dwellRaf = null;
+      let disposed = false;
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'uv-toolbar';
+      const btnLamp = document.createElement('button');
+      btnLamp.type = 'button';
+      btnLamp.className = 'uv-mode-btn lamp';
+      btnLamp.textContent = 'Тёплый свет';
+      const btnUv = document.createElement('button');
+      btnUv.type = 'button';
+      btnUv.className = 'uv-mode-btn active';
+      btnUv.textContent = 'УФ-спектр';
+      toolbar.appendChild(btnLamp);
+      toolbar.appendChild(btnUv);
+      mount.appendChild(toolbar);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'uv-wrap';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'uv-canvas';
+      canvas.setAttribute('aria-label', 'Стол детектива для УФ-осмотра');
+      wrap.appendChild(canvas);
+      mount.appendChild(wrap);
+
+      const statusRow = document.createElement('div');
+      statusRow.className = 'uv-status-row';
+      const foundCountEl = document.createElement('span');
+      statusRow.appendChild(foundCountEl);
+
+      let radarBtn = null;
+      if ((state.hintLevel[ch.day] || 0) >= 2 && !state.solved[ch.day]) {
+        radarBtn = document.createElement('button');
+        radarBtn.type = 'button';
+        radarBtn.className = 'btn btn-secondary btn-inline';
+        radarBtn.style.cssText = 'min-height:30px; padding:4px 10px; font-size:11px;';
+        radarBtn.textContent = 'Импульс УФ-радара';
+        statusRow.appendChild(radarBtn);
+      }
+      mount.appendChild(statusRow);
+
+      const slotsRow = document.createElement('div');
+      slotsRow.className = 'uv-slots';
+      mount.appendChild(slotsRow);
+
+      const uvFb = document.createElement('div');
+      uvFb.className = 'feedback-line';
+      uvFb.style.cssText = 'margin-top:8px; text-align:center; min-height:19px;';
+      mount.appendChild(uvFb);
+
+      const stage2Host = document.createElement('div');
+      mount.appendChild(stage2Host);
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(220, Math.floor(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+
+      let beamX = w * 0.5;
+      let beamY = h * 0.48;
+      let hasMoved = false;
+
+      function realFoundCount() {
+        return realMarks.filter(m => found[m.id]).length;
+      }
+
+      function renderSlots() {
+        const cnt = realFoundCount();
+        foundCountEl.textContent = 'Метки с короной: ' + cnt + ' / ' + realMarks.length;
+        slotsRow.innerHTML = '';
+        realMarks.forEach(m => {
+          const el = document.createElement('div');
+          el.className = 'uv-slot' + (found[m.id] ? ' found' : '');
+          el.textContent = found[m.id] ? m.label : ('①②③④'[m.order - 1] + ' · ??');
+          slotsRow.appendChild(el);
+        });
+      }
+
+      function renderStage2() {
+        if (realFoundCount() < realMarks.length) {
+          stage2Host.innerHTML = '';
+          return;
+        }
+        stage2Host.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'uv-stage2';
+
+        const hdr = document.createElement('div');
+        hdr.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px;';
+        hdr.innerHTML =
+          '<span class="eyebrow" style="font-size:9px;">Этап 2 · Собери слово</span>' +
+          '<button type="button" class="btn btn-secondary btn-inline" id="uvWordReset" style="min-height:28px; padding:3px 10px; font-size:11px;">Сброс</button>';
+        box.appendChild(hdr);
+
+        const ansRow = document.createElement('div');
+        ansRow.className = 'uv-answer-row';
+        for (let i = 0; i < 4; i++) {
+          const s = document.createElement('div');
+          s.className = 'uv-answer-slot' + (chosenSyllables[i] ? ' filled' : '');
+          s.textContent = chosenSyllables[i] || '—';
+          ansRow.appendChild(s);
+        }
+        box.appendChild(ansRow);
+
+        const tilesRow = document.createElement('div');
+        tilesRow.className = 'uv-tiles-row';
+        ch.syllableOrder.forEach(syl => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'uv-tile-btn';
+          b.textContent = syl;
+          b.disabled = !!state.solved[ch.day] || chosenSyllables.includes(syl);
+          b.addEventListener('click', () => {
+            if (state.solved[ch.day] || chosenSyllables.includes(syl)) return;
+            sfx.tick();
+            chosenSyllables.push(syl);
+            if (chosenSyllables.length === 4) {
+              const word = chosenSyllables.join('');
+              if (word === ch.wordAnswer) {
+                uvFb.className = 'feedback-line ok';
+                uvFb.textContent = 'Слово собрано: ' + word + '!';
+                markSolved(ch.day, false);
+                setTimeout(() => { if (!disposed) renderChapter(ch.day); }, 420);
+              } else {
+                sfx.wrong();
+                uvFb.className = 'feedback-line';
+                uvFb.textContent = 'Не тот порядок (' + word + '). Сверь номера ①–④!';
+                setTimeout(() => {
+                  chosenSyllables = [];
+                  if (!disposed) renderStage2();
+                }, 420);
+              }
+            }
+            renderStage2();
+          });
+          tilesRow.appendChild(b);
+        });
+        box.appendChild(tilesRow);
+
+        const resetBtn = hdr.querySelector('#uvWordReset');
+        resetBtn.disabled = !!state.solved[ch.day];
+        resetBtn.addEventListener('click', () => {
+          chosenSyllables = [];
+          uvFb.textContent = '';
+          renderStage2();
+        });
+
+        stage2Host.appendChild(box);
+      }
+
+      function drawPillLabel(x, y, text, borderCol, bgCol, textCol, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = '700 10.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tw = ctx.measureText(text).width;
+        const pw = Math.max(66, tw + 20);
+        const ph = 28;
+        const cx = Math.max(pw / 2 + 8, Math.min(w - pw / 2 - 8, x));
+        const cy = Math.max(ph / 2 + 8, Math.min(h - ph / 2 - 8, y));
+        const rx = cx - pw / 2;
+        const ry = cy - ph / 2;
+        const rr = 14;
+        ctx.fillStyle = bgCol;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(rx + rr, ry);
+        ctx.lineTo(rx + pw - rr, ry);
+        ctx.quadraticCurveTo(rx + pw, ry, rx + pw, ry + rr);
+        ctx.lineTo(rx + pw, ry + ph - rr);
+        ctx.quadraticCurveTo(rx + pw, ry + ph, rx + pw - rr, ry + ph);
+        ctx.lineTo(rx + rr, ry + ph);
+        ctx.quadraticCurveTo(rx, ry + ph, rx, ry + ph - rr);
+        ctx.lineTo(rx, ry + rr);
+        ctx.quadraticCurveTo(rx, ry, rx + rr, ry);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = textCol;
+        ctx.fillText(text, cx, cy + 0.5);
+        ctx.restore();
+      }
+
+      function drawProps(isWarm) {
+        const stroke = isWarm ? 'rgba(232, 190, 116, 0.55)' : 'rgba(157, 123, 240, 0.13)';
+        const fill = isWarm ? 'rgba(232, 190, 116, 0.08)' : 'rgba(157, 123, 240, 0.03)';
+        ctx.save();
+        ctx.strokeStyle = stroke;
+        ctx.fillStyle = fill;
+        ctx.lineWidth = 1.4;
+
+        ctx.beginPath(); ctx.ellipse(w * 0.21, h * 0.27, 29, 37, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(w * 0.21, h * 0.27, 22, 29, -0.15, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.fillRect(w * 0.78 - 15, h * 0.22, 30, 36);
+        ctx.strokeRect(w * 0.78 - 15, h * 0.22, 30, 36);
+        ctx.beginPath(); ctx.ellipse(w * 0.78, h * 0.17, 5.5, 10.5, 0, 0, Math.PI * 2);
+        if (isWarm) { ctx.fillStyle = 'rgba(250, 206, 112, 0.5)'; ctx.fill(); }
+        ctx.stroke();
+
+        ctx.fillStyle = fill;
+        ctx.fillRect(w * 0.24 - 31, h * 0.74 - 21, 62, 40);
+        ctx.strokeRect(w * 0.24 - 31, h * 0.74 - 21, 62, 40);
+        ctx.beginPath(); ctx.moveTo(w * 0.24 - 31, h * 0.74 - 21); ctx.lineTo(w * 0.24, h * 0.74 + 2); ctx.lineTo(w * 0.24 + 31, h * 0.74 - 21); ctx.stroke();
+
+        ctx.fillRect(w * 0.76 - 27, h * 0.72 - 20, 54, 40);
+        ctx.strokeRect(w * 0.76 - 27, h * 0.72 - 20, 54, 40);
+        ctx.beginPath(); ctx.moveTo(w * 0.76 - 27, h * 0.72); ctx.lineTo(w * 0.76 + 27, h * 0.72); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.76, h * 0.72 - 20); ctx.lineTo(w * 0.76, h * 0.72 + 20); ctx.stroke();
+
+        if (isWarm) {
+          ctx.fillStyle = 'rgba(250, 224, 168, 0.76)';
+          ctx.font = '600 9.5px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('ЗЕРКАЛО', w * 0.21, h * 0.27 + 48);
+          ctx.fillText('СВЕЧА', w * 0.78, h * 0.22 + 49);
+          ctx.fillText('КОНВЕРТ', w * 0.24, h * 0.74 + 31);
+          ctx.fillText('ЛЕНТА', w * 0.76, h * 0.72 + 32);
+        }
+
+        ctx.beginPath(); ctx.arc(w * 0.50, h * 0.50, 21, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.50 + 15, h * 0.50 + 15); ctx.lineTo(w * 0.50 + 34, h * 0.50 + 34); ctx.stroke();
+        ctx.restore();
+      }
+
+      function discoverMark(m) {
+        if (m.decoy) {
+          if (!decoySeen[m.id]) { decoySeen[m.id] = true; sfx.wrong(); }
+          uvFb.className = 'feedback-line';
+          uvFb.textContent = 'Обманка! Ищи только метки с короной ①–④.';
+          return;
+        }
+        if (found[m.id]) return;
+        found[m.id] = true;
+        hoveringId = null;
+        sfx.match();
+        uvFb.className = 'feedback-line ok';
+        const leftCnt = realMarks.length - realFoundCount();
+        uvFb.textContent = leftCnt > 0
+          ? ('Улика ' + m.label + ' найдена! Осталось: ' + leftCnt)
+          : 'Все 4 улики найдены! Собери слово по номерам ①–④.';
+        renderSlots();
+        renderStage2();
+        drawUV();
+      }
+
+      function drawUV() {
+        if (disposed) return;
+        const now = performance.now();
+        const radarActive = now < radarUntil;
+
+        if (lampMode === 'lamp') {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.45, 18, w * 0.5, h * 0.5, w * 0.72);
+          g.addColorStop(0, '#32241c');
+          g.addColorStop(1, '#16100e');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          drawProps(true);
+          realMarks.forEach(m => {
+            if (found[m.id]) drawPillLabel(m.x * w, m.y * h, m.label, 'rgba(123,232,181,0.82)', 'rgba(40,120,84,0.34)', '#a8f2ce', 0.92);
+          });
+          ctx.fillStyle = 'rgba(250, 224, 168, 0.8)';
+          ctx.font = '600 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Запомни предметы и переключи на «УФ-спектр»', w / 2, h - 13);
+          return;
+        }
+
+        ctx.fillStyle = '#090611';
+        ctx.fillRect(0, 0, w, h);
+        drawProps(false);
+
+        const radius = 74;
+        const grad = ctx.createRadialGradient(beamX, beamY, 6, beamX, beamY, radius);
+        grad.addColorStop(0, 'rgba(198, 156, 255, 0.46)');
+        grad.addColorStop(0.55, 'rgba(126, 84, 214, 0.16)');
+        grad.addColorStop(1, 'rgba(9, 6, 17, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (radarActive) {
+          const pulse = 0.42 + 0.35 * Math.sin(now / 110);
+          realMarks.forEach(m => {
+            if (!found[m.id]) {
+              ctx.save();
+              ctx.strokeStyle = 'rgba(250, 224, 168, ' + pulse.toFixed(2) + ')';
+              ctx.lineWidth = 2;
+              ctx.setLineDash([5, 4]);
+              ctx.beginPath();
+              ctx.arc(m.x * w, m.y * h, 30, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        }
+
+        ch.marks.forEach(m => {
+          const mx = m.x * w;
+          const my = m.y * h;
+          const dist = Math.hypot(mx - beamX, my - beamY);
+          const vis = (!m.decoy && found[m.id]) ? 1 : (dist < radius + 4 ? Math.max(0, 1 - dist / (radius + 4)) : 0);
+          if (vis > 0.06) {
+            if (m.decoy) {
+              drawPillLabel(mx, my, m.label, 'rgba(235,95,110,0.82)', 'rgba(148,32,46,0.3)', '#ffb0b8', vis);
+            } else if (found[m.id]) {
+              drawPillLabel(mx, my, m.label, 'rgba(123,232,181,0.85)', 'rgba(40,120,84,0.34)', '#a8f2ce', vis);
+            } else {
+              drawPillLabel(mx, my, '♔ ' + m.label, 'rgba(250,224,168,0.88)', 'rgba(232,190,116,0.18)', '#fae0a8', vis);
+            }
+          }
+        });
+
+        if (hoveringId && !found[hoveringId]) {
+          const prog = Math.min(1, (now - hoverStart) / 420);
+          ctx.save();
+          ctx.strokeStyle = '#fae0a8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(beamX, beamY, 27, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * prog);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = 'rgba(232, 190, 116, 0.58)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(beamX, beamY, 22, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (!hasMoved && !state.solved[ch.day]) {
+          ctx.fillStyle = 'rgba(224, 208, 252, 0.72)';
+          ctx.font = '600 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Веди УФ-луч и задержи на метке с короной ♔', w / 2, h - 13);
+        }
+      }
+
+      function stepLoop() {
+        if (disposed) return;
+        const now = performance.now();
+        if (hoveringId && lampMode === 'uv' && !found[hoveringId] && now - hoverStart >= 420) {
+          const m = realMarks.find(x => x.id === hoveringId);
+          if (m) discoverMark(m);
+        }
+        drawUV();
+        dwellRaf = ((hoveringId && !found[hoveringId]) || now < radarUntil) ? requestAnimationFrame(stepLoop) : null;
+      }
+
+      function ensureLoop() {
+        if (!dwellRaf && !disposed) dwellRaf = requestAnimationFrame(stepLoop);
+      }
+
+      function inspectAt(clientX, clientY, isTap) {
+        if (lampMode !== 'uv') return;
+        const r = canvas.getBoundingClientRect();
+        beamX = (clientX - r.left) * (w / r.width);
+        beamY = (clientY - r.top) * (h / r.height);
+        hasMoved = true;
+
+        let hitReal = null;
+        let hitDecoy = null;
+        ch.marks.forEach(m => {
+          if (Math.hypot(m.x * w - beamX, m.y * h - beamY) < 42) {
+            if (m.decoy) hitDecoy = m;
+            else if (!found[m.id]) hitReal = m;
+          }
+        });
+
+        if (hitDecoy && (isTap || !decoySeen[hitDecoy.id])) discoverMark(hitDecoy);
+        if (hitReal) {
+          if (isTap) discoverMark(hitReal);
+          else if (hoveringId !== hitReal.id) {
+            hoveringId = hitReal.id;
+            hoverStart = performance.now();
+            ensureLoop();
+          }
+        } else {
+          hoveringId = null;
+        }
+        drawUV();
+      }
+
+      let activePtr = false;
+      let tapStartX = 0;
+      let tapStartY = 0;
+      canvas.addEventListener('pointerdown', (e) => {
+        activePtr = true;
+        tapStartX = e.clientX;
+        tapStartY = e.clientY;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        inspectAt(e.clientX, e.clientY, false);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!activePtr && e.pointerType === 'touch') return;
+        inspectAt(e.clientX, e.clientY, false);
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => {
+        canvas.addEventListener(ev, (e) => {
+          if (!activePtr) return;
+          activePtr = false;
+          if (ev === 'pointerup' && Math.hypot(e.clientX - tapStartX, e.clientY - tapStartY) < 18) {
+            inspectAt(e.clientX, e.clientY, true);
+          }
+        });
+      });
+
+      btnLamp.addEventListener('click', () => {
+        lampMode = 'lamp';
+        hoveringId = null;
+        btnLamp.classList.add('active');
+        btnUv.classList.remove('active');
+        sfx.tick();
+        drawUV();
+      });
+      btnUv.addEventListener('click', () => {
+        lampMode = 'uv';
+        btnUv.classList.add('active');
+        btnLamp.classList.remove('active');
+        sfx.tick();
+        drawUV();
+      });
+
+      if (radarBtn) {
+        radarBtn.addEventListener('click', () => {
+          lampMode = 'uv';
+          btnUv.classList.add('active');
+          btnLamp.classList.remove('active');
+          radarUntil = performance.now() + 1800;
+          sfx.click();
+          ensureLoop();
+        });
+      }
+
+      chapterCleanup = () => {
+        disposed = true;
+        if (dwellRaf) cancelAnimationFrame(dwellRaf);
+      };
+
+      renderSlots();
+      renderStage2();
+      drawUV();
+    }
+
+    // ─── MECHANIC 5: Watchmaker Caesar Rotor + Acrostic ───────────────
+    function mountCipher(mount, ch) {
+      let shift = state.solved[ch.day] ? CAESAR_SHIFT : 0;
+      const n = RU_ALPHA.length;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'cipher-box';
+
+      let outerLetters = '';
+      let innerLetters = '';
+      for (let i = 0; i < n; i++) {
+        const rad = (((i * 360) / n - 90) * Math.PI) / 180;
+        outerLetters += '<text x="' + (124 + 104 * Math.cos(rad)).toFixed(1) + '" y="' + (124 + 104 * Math.sin(rad)).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#e8ddd0" font-size="9.5" font-family="monospace" font-weight="600">' + RU_ALPHA[i] + '</text>';
+        innerLetters += '<text x="' + (124 + 74 * Math.cos(rad)).toFixed(1) + '" y="' + (124 + 74 * Math.sin(rad)).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#fae0a8" font-size="9.5" font-family="monospace" font-weight="700">' + RU_ALPHA[i] + '</text>';
+      }
+
+      wrap.innerHTML =
+        '<div class="cipher-riddle">Ключ ротора: число вашего главного летнего дня в июне (вспомни День 2).</div>' +
+        '<div class="wheel-stage">' +
+          '<svg class="wheel-svg" id="cipherWheelSvg" viewBox="0 0 248 248" aria-label="Ротор шифра Цезаря">' +
+            '<circle cx="124" cy="124" r="118" fill="#131015" stroke="rgba(232,190,116,0.48)" stroke-width="1.8"/>' +
+            '<circle cx="124" cy="124" r="90" fill="#1e1820" stroke="rgba(232,190,116,0.32)" stroke-width="1.3"/>' +
+            '<polygon points="124,6 118,16 130,16" fill="#e8be74"/>' +
+            outerLetters +
+            '<g class="wheel-inner" id="wheelInner">' +
+              '<circle cx="124" cy="124" r="88" fill="rgba(232,190,116,0.07)" stroke="rgba(232,190,116,0.55)" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+              innerLetters +
+            '</g>' +
+            '<circle cx="124" cy="124" r="46" fill="#0d0a0e" stroke="rgba(232,190,116,0.52)" stroke-width="1.6"/>' +
+            '<text x="124" y="119" text-anchor="middle" fill="#e8be74" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="700">ЦЕЗАРЬ</text>' +
+            '<text id="cipherCenterPair" x="124" y="136" text-anchor="middle" fill="#b8aa9b" font-family="monospace" font-size="10">А → А</text>' +
+          '</svg>' +
+        '</div>' +
+        '<div class="wheel-controls">' +
+          '<button class="dial-btn" id="dialM5Btn" type="button">−5</button>' +
+          '<button class="dial-btn" id="dialMinusBtn" type="button">−1</button>' +
+          '<div class="shift-readout" id="shiftReadout">Сдвиг: +0</div>' +
+          '<button class="dial-btn" id="dialPlusBtn" type="button">+1</button>' +
+          '<button class="dial-btn" id="dialP5Btn" type="button">+5</button>' +
+        '</div>' +
+        '<div class="telegram-box" id="telegramBox">' +
+          '<div class="telegram-label" id="telegramLabel">Перехваченная телеграмма (шифр)</div>' +
+          '<div class="telegram-text" id="telegramText"></div>' +
+        '</div>' +
+        '<div class="cipher-answer-box">' +
+          '<label class="form-label" for="cipherPassInput" style="margin-bottom:0;">Пароль из телеграммы</label>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<input class="field-input mono" id="cipherPassInput" type="text" autocomplete="off" placeholder="ВВЕДИ ПАРОЛЬ" />' +
+            '<button class="btn btn-primary plain btn-inline" id="cipherPassBtn" type="button" style="flex:0 0 auto; min-height:46px;">Ок</button>' +
+          '</div>' +
+          '<div class="feedback-line" id="cipherFb" style="margin-top:0; min-height:18px; text-align:center;"></div>' +
+        '</div>';
+
+      mount.appendChild(wrap);
+
+      const svgEl = wrap.querySelector('#cipherWheelSvg');
+      const inner = wrap.querySelector('#wheelInner');
+      const centerPair = wrap.querySelector('#cipherCenterPair');
+      const readout = wrap.querySelector('#shiftReadout');
+      const tgBox = wrap.querySelector('#telegramBox');
+      const tgText = wrap.querySelector('#telegramText');
+      const tgLabel = wrap.querySelector('#telegramLabel');
+      const passInput = wrap.querySelector('#cipherPassInput');
+      const passBtn = wrap.querySelector('#cipherPassBtn');
+      const fb = wrap.querySelector('#cipherFb');
+
+      if (state.solved[ch.day]) {
+        passInput.value = CAESAR_ANSWER;
+        passInput.disabled = true;
+        passBtn.disabled = true;
+      }
+
+      const normShiftVal = v => ((v % n) + n) % n;
+
+      function updateWheel() {
+        const norm = normShiftVal(shift);
+        inner.style.transform = 'rotate(' + (-(norm * 360) / n).toFixed(2) + 'deg)';
+        readout.textContent = 'Сдвиг: +' + norm;
+        centerPair.textContent = 'А → ' + RU_ALPHA[norm];
+        tgText.textContent = caesarShiftText(CAESAR_CIPHER, -norm);
+        const aligned = norm === CAESAR_SHIFT;
+        tgBox.classList.toggle('aligned', aligned);
+        tgLabel.textContent = aligned ? 'Сигнал чистый! Собери пароль по подсказке текста' : 'Перехваченная телеграмма (шифр)';
+      }
+
+      let dragging = false;
+      let startAng = 0;
+      let startShift = 0;
+      function angleAt(cx, cy) {
+        const r = svgEl.getBoundingClientRect();
+        return Math.atan2(cy - (r.top + r.height / 2), cx - (r.left + r.width / 2));
+      }
+
+      svgEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startAng = angleAt(e.clientX, e.clientY);
+        startShift = shift;
+        inner.classList.add('dragging');
+        try { svgEl.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      svgEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const deltaDeg = ((angleAt(e.clientX, e.clientY) - startAng) * 180) / Math.PI;
+        const nextShift = startShift + Math.round((-deltaDeg / 360) * n);
+        if (normShiftVal(nextShift) !== normShiftVal(shift)) {
+          shift = nextShift;
+          sfx.tick();
+          updateWheel();
+        }
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => {
+        svgEl.addEventListener(ev, () => { dragging = false; inner.classList.remove('dragging'); });
+      });
+
+      wrap.querySelector('#dialM5Btn').addEventListener('click', () => { shift -= 5; sfx.tick(); updateWheel(); });
+      wrap.querySelector('#dialMinusBtn').addEventListener('click', () => { shift--; sfx.tick(); updateWheel(); });
+      wrap.querySelector('#dialPlusBtn').addEventListener('click', () => { shift++; sfx.tick(); updateWheel(); });
+      wrap.querySelector('#dialP5Btn').addEventListener('click', () => { shift += 5; sfx.tick(); updateWheel(); });
+
+      passBtn.addEventListener('click', () => {
+        if (state.solved[ch.day]) return;
+        if (normalizeCode(passInput.value) === CAESAR_ANSWER) {
+          fb.className = 'feedback-line ok';
+          fb.textContent = 'Верно! Пароль «' + CAESAR_ANSWER + '» принят!';
+          markSolved(ch.day, false);
+          setTimeout(() => renderChapter(ch.day), 420);
+        } else {
+          sfx.wrong();
+          fb.className = 'feedback-line';
+          fb.textContent = normShiftVal(shift) === CAESAR_SHIFT
+            ? 'Почти! Прочитай первые буквы шести слов после двоеточия.'
+            : 'Сначала расшифруй телеграмму (ключ — число вашего летнего дня в июне).';
+          passInput.classList.add('shake');
+          setTimeout(() => passInput.classList.remove('shake'), 340);
+        }
+      });
+
+      updateWheel();
+    }
+
+    // ─── MECHANIC 6: Modern Witness Interrogation ─────────────────────
+    function getSuspectIcon(kind) {
+      if (kind === 'kettle') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 10a6 6 0 0 1 12 0v7H6v-7Z"/><path d="M18 12h2a2 2 0 0 1 0 4h-2M6 13L3 10M9 6h6"/></svg>';
+      if (kind === 'washer') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2M15 6.5h2"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8 6v2M8 13v3"/></svg>';
+    }
+
+    function mountInterrogation(mount, ch) {
+      let expanded = ch.suspects[0].id;
+      const list = document.createElement('div');
+      list.className = 'dossier-list';
+      const fb = document.createElement('div');
+      fb.className = 'feedback-line';
+      fb.style.textAlign = 'center';
+
+      function draw() {
+        list.innerHTML = '';
+        ch.suspects.forEach(s => {
+          const isSolvedGuilty = state.solved[ch.day] && s.guilty;
+          const isOpen = expanded === s.id || isSolvedGuilty;
+          const card = document.createElement('div');
+          card.className = 'suspect-card' + (isSolvedGuilty ? ' caught' : (isOpen ? ' active-open' : ''));
+
+          const head = document.createElement('div');
+          head.className = 'suspect-head';
+          head.innerHTML =
+            '<div class="suspect-avatar">' + getSuspectIcon(s.icon) + '</div>' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div class="suspect-name">' + escapeHtml(s.name) + '</div>' +
+              '<div class="muted" style="font-size:12px;">' + escapeHtml(s.role) + '</div>' +
+            '</div>' +
+            (isSolvedGuilty
+              ? '<span class="stamp">Уличена ✓</span>'
+              : '<span class="eyebrow" style="font-size:9px;">' + (isOpen ? 'Запись' : 'Открыть') + '</span>');
+
+          head.addEventListener('click', () => {
+            sfx.tick();
+            expanded = s.id;
+            draw();
+          });
+          card.appendChild(head);
+
+          if (isOpen) {
+            const q = document.createElement('div');
+            q.className = 'suspect-quote';
+            q.textContent = s.quote;
+            card.appendChild(q);
+
+            if (!state.solved[ch.day]) {
+              const accuseBtn = document.createElement('button');
+              accuseBtn.type = 'button';
+              accuseBtn.className = 'btn btn-burgundy';
+              accuseBtn.style.minHeight = '42px';
+              accuseBtn.textContent = 'Уличить: ' + s.name;
+              accuseBtn.addEventListener('click', () => {
+                if (s.guilty) {
+                  fb.className = 'feedback-line ok';
+                  fb.textContent = s.alibiNote;
+                  markSolved(ch.day, false);
+                  setTimeout(() => renderChapter(ch.day), 380);
+                } else {
+                  sfx.wrong();
+                  fb.className = 'feedback-line';
+                  fb.textContent = s.alibiNote;
+                  card.classList.add('shake');
+                  setTimeout(() => card.classList.remove('shake'), 340);
+                }
+              });
+              card.appendChild(accuseBtn);
+            }
+          }
+          list.appendChild(card);
+        });
+      }
+
+      draw();
+      mount.appendChild(list);
+      mount.appendChild(fb);
+    }
+
+    // ─── MECHANIC 7: 2-STAGE GRAND FINALE (Watchmaker Vault + Star Crown) ─
+    function mountVault(mount, ch) {
+      const wrap = document.createElement('div');
+      wrap.className = 'finale-wrap';
+      mount.appendChild(wrap);
+
+      if (state.solved[ch.day]) {
+        state.vaultStage2 = true;
+        state.vaultSlots = VAULT_CODE.split('');
+      }
+
+      // Top 6-Key Strip synced with Notebook
+      const stripHeader = document.createElement('div');
+      stripHeader.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;';
+      const allSixKnown = getCodesCount() === 6;
+      stripHeader.innerHTML =
+        '<span class="form-label" style="margin:0;">Ключи из Блокнота (' + getCodesCount() + '/6)</span>' +
+        ((allSixKnown && !state.vaultStage2)
+          ? '<button type="button" class="demo-chip" id="fillFromNbBtn" style="border-style:solid;">Подставить 6 ключей из Блокнота</button>'
+          : (isDirectorActive() && !state.vaultStage2
+              ? '<button type="button" class="demo-chip" id="demoVaultCodeBtn">Тест: ввести 725931</button>'
+              : ''));
+      wrap.appendChild(stripHeader);
+
+      const keyStrip = document.createElement('div');
+      keyStrip.className = 'key-strip';
+      for (let d = 1; d <= 6; d++) {
+        const known = !!state.codesEntered[d];
+        const kp = document.createElement('div');
+        kp.className = 'key-pill' + (known ? ' known' : '');
+        kp.innerHTML = '<span>Д' + d + '</span><strong>' + (known ? CHAPTERS[d - 1].vaultDigit : '?') + '</strong>';
+        keyStrip.appendChild(kp);
+      }
+      wrap.appendChild(keyStrip);
+
+      // PHASE 1: Watchmaker Rotary Vault + 1-Tap Glass Keypad
+      if (!state.vaultStage2) {
+        let activeIdx = state.vaultSlots.findIndex(v => v === '');
+        if (activeIdx === -1) activeIdx = 5;
+
+        const card = document.createElement('div');
+        card.className = 'vault-core-card';
+        card.innerHTML =
+          '<span class="eyebrow">Этап 1 из 2 · Часовой механизм</span>' +
+          '<svg class="vault-ring-svg" id="vaultRingSvg" viewBox="0 0 180 180" aria-hidden="true">' +
+            '<circle cx="90" cy="90" r="82" fill="#0d0b16" stroke="rgba(232,190,116,0.38)" stroke-width="1.8"/>' +
+            '<circle cx="90" cy="90" r="64" fill="none" stroke="rgba(232,190,116,0.22)" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+            '<g id="vaultBoltsGroup"></g>' +
+            '<circle cx="90" cy="90" r="35" fill="#171327" stroke="rgba(232,190,116,0.55)" stroke-width="1.8"/>' +
+            '<path d="M77 88l4.5 4.5L90 81l8.5 11.5L103 88l-2.5 12h-21L77 88Z" fill="none" stroke="#fae0a8" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '</svg>' +
+          '<div class="code-slots-row" id="vaultSlotsRow"></div>' +
+          '<div class="feedback-line" id="vaultFb" style="margin:0; min-height:18px; text-align:center;"></div>' +
+          '<div class="vault-numpad" id="vaultNumpad">' +
+            '<button class="vkey-btn" type="button" data-vk="1">1</button>' +
+            '<button class="vkey-btn" type="button" data-vk="2">2</button>' +
+            '<button class="vkey-btn" type="button" data-vk="3">3</button>' +
+            '<button class="vkey-btn" type="button" data-vk="4">4</button>' +
+            '<button class="vkey-btn" type="button" data-vk="5">5</button>' +
+            '<button class="vkey-btn" type="button" data-vk="6">6</button>' +
+            '<button class="vkey-btn" type="button" data-vk="7">7</button>' +
+            '<button class="vkey-btn" type="button" data-vk="8">8</button>' +
+            '<button class="vkey-btn" type="button" data-vk="9">9</button>' +
+            '<button class="vkey-btn" type="button" data-vk="C" style="font-size:12px;">Сброс</button>' +
+            '<button class="vkey-btn" type="button" data-vk="0">0</button>' +
+            '<button class="vkey-btn" type="button" data-vk="B" style="font-size:15px;">⌫</button>' +
+          '</div>' +
+          '<button class="btn btn-primary" id="vaultUnlockStep1Btn" type="button">' +
+            '<span class="btn-label">Провернуть штифты сейфа</span>' +
+            '<span class="btn-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>' +
+          '</button>';
+
+        wrap.appendChild(card);
+
+        const boltsG = card.querySelector('#vaultBoltsGroup');
+        const slotsRow = card.querySelector('#vaultSlotsRow');
+        const fb = card.querySelector('#vaultFb');
+
+        function renderVaultStep1() {
+          boltsG.innerHTML = '';
+          for (let i = 0; i < 6; i++) {
+            const ang = ((i * 60 - 90) * Math.PI) / 180;
+            const filled = state.vaultSlots[i] !== '';
+            const rOuter = 76;
+            const rInner = filled ? 43 : 56;
+            const x1 = (90 + rOuter * Math.cos(ang)).toFixed(1);
+            const y1 = (90 + rOuter * Math.sin(ang)).toFixed(1);
+            const x2 = (90 + rInner * Math.cos(ang)).toFixed(1);
+            const y2 = (90 + rInner * Math.sin(ang)).toFixed(1);
+            boltsG.innerHTML +=
+              '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (filled ? '#fae0a8' : 'rgba(255,255,255,0.18)') + '" stroke-width="' + (filled ? '3.4' : '2') + '" stroke-linecap="round"/>' +
+              '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + (filled ? '4.2' : '2.8') + '" fill="' + (filled ? '#34b37c' : 'rgba(255,255,255,0.22)') + '"/>';
+          }
+
+          slotsRow.innerHTML = '';
+          for (let i = 0; i < 6; i++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'code-slot-btn' + (i === activeIdx ? ' active' : '') + (state.vaultSlots[i] !== '' ? ' filled' : '');
+            b.textContent = state.vaultSlots[i] !== '' ? state.vaultSlots[i] : '·';
+            b.setAttribute('aria-label', 'Ячейка сейфа ' + (i + 1));
+            b.addEventListener('click', () => {
+              activeIdx = i;
+              sfx.tick();
+              renderVaultStep1();
+            });
+            slotsRow.appendChild(b);
+          }
+        }
+
+        function checkStep1Code() {
+          const code = state.vaultSlots.join('');
+          if (code.length < 6) {
+            sfx.wrong();
+            fb.className = 'feedback-line';
+            fb.textContent = 'Заполни все 6 ячеек сейфа.';
+            return;
+          }
+          if (code === VAULT_CODE) {
+            state.vaultStage2 = true;
+            saveState();
+            sfx.solve();
+            burstGold(38, false);
+            renderChapter(ch.day);
+          } else {
+            sfx.wrong();
+            fb.className = 'feedback-line';
+            fb.textContent = 'Штифты не совпали. Сверь 6 цифр с бирок Д1–Д6 в Блокноте!';
+            slotsRow.classList.add('shake');
+            setTimeout(() => slotsRow.classList.remove('shake'), 350);
+          }
+        }
+
+        card.querySelector('#vaultNumpad').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-vk]');
+          if (!btn) return;
+          const k = btn.dataset.vk;
+          fb.textContent = '';
+          if (k === 'C') {
+            state.vaultSlots = ['', '', '', '', '', ''];
+            activeIdx = 0;
+            saveState();
+            sfx.tick();
+            renderVaultStep1();
+            return;
+          }
+          if (k === 'B') {
+            if (state.vaultSlots[activeIdx] !== '') {
+              state.vaultSlots[activeIdx] = '';
+            } else if (activeIdx > 0) {
+              activeIdx--;
+              state.vaultSlots[activeIdx] = '';
+            }
+            saveState();
+            sfx.tick();
+            renderVaultStep1();
+            return;
+          }
+          state.vaultSlots[activeIdx] = k;
+          if (activeIdx < 5) activeIdx++;
+          saveState();
+          sfx.tick();
+          renderVaultStep1();
+        });
+
+        card.querySelector('#vaultUnlockStep1Btn').addEventListener('click', checkStep1Code);
+
+        const fillFromNb = wrap.querySelector('#fillFromNbBtn');
+        if (fillFromNb) {
+          fillFromNb.addEventListener('click', () => {
+            state.vaultSlots = CHAPTERS.slice(0, 6).map(c => c.vaultDigit);
+            activeIdx = 5;
+            saveState();
+            sfx.match();
+            renderVaultStep1();
+          });
+        }
+
+        const demoVaultBtn = wrap.querySelector('#demoVaultCodeBtn');
+        if (demoVaultBtn) {
+          demoVaultBtn.addEventListener('click', () => {
+            state.vaultSlots = VAULT_CODE.split('');
+            activeIdx = 5;
+            saveState();
+            sfx.match();
+            renderVaultStep1();
+          });
+        }
+
+        renderVaultStep1();
+        return;
+      }
+
+      // PHASE 2: Interactive Midnight 7-Star Crown Constellation Finale
+      const cCard = document.createElement('div');
+      cCard.className = 'constellation-card';
+      cCard.innerHTML =
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+          '<span class="eyebrow emerald">Штифты 725931 открыты ✓</span>' +
+          '<span class="eyebrow">Этап 2 · Созвездие Короны</span>' +
+        '</div>' +
+        '<div class="star-memory-pill" id="starMemoryPill">' +
+          (state.solved[ch.day] ? 'Созвездие Короны зажглось! С Новым годом, Настя!' : 'Соедини звёзды по порядку: нажми или проведи 1 → 2 → 3 → 4 → 5 → 6 → 7') +
+        '</div>' +
+        '<div class="star-canvas-wrap">' +
+          '<canvas class="star-canvas" id="starCrownCanvas" aria-label="Созвездие Пропавшей Короны из 7 звёзд"></canvas>' +
+        '</div>';
+      wrap.appendChild(cCard);
+
+      const memPill = cCard.querySelector('#starMemoryPill');
+      const canvas = cCard.querySelector('#starCrownCanvas');
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(220, Math.floor(rect.height));
+      canvas.width = w;
+      canvas.height = h;
+
+      let connectedCount = state.solved[ch.day] ? 7 : 0;
+      let dragPos = null;
+      let bgStars = [];
+      for (let i = 0; i < 42; i++) {
+        bgStars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.7 + Math.random() * 1.4,
+          a: 0.2 + Math.random() * 0.55
+        });
+      }
+
+      function starCoords(st) {
+        return { x: st.x * w, y: st.y * h };
+      }
+
+      function drawSky() {
+        const g = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.55, w * 0.8);
+        g.addColorStop(0, '#1a1636');
+        g.addColorStop(0.6, '#0d0b1c');
+        g.addColorStop(1, '#070610');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        bgStars.forEach(bs => {
+          ctx.fillStyle = 'rgba(255, 248, 232, ' + bs.a.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(bs.x, bs.y, bs.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // If all 7 connected, close Crown base polygon with golden shimmer!
+        if (connectedCount >= 7) {
+          ctx.save();
+          ctx.beginPath();
+          ch.stars.forEach((st, idx) => {
+            const p = starCoords(st);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          const fg = ctx.createLinearGradient(0, h * 0.15, 0, h * 0.75);
+          fg.addColorStop(0, 'rgba(250, 224, 168, 0.32)');
+          fg.addColorStop(1, 'rgba(201, 59, 75, 0.14)');
+          ctx.fillStyle = fg;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(250, 224, 168, 0.72)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Connected constellation rays
+        if (connectedCount > 1) {
+          ctx.save();
+          ctx.strokeStyle = '#fae0a8';
+          ctx.shadowColor = '#e8be74';
+          ctx.shadowBlur = 12;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          for (let i = 0; i < connectedCount; i++) {
+            const p = starCoords(ch.stars[i]);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Live drag line from last connected star to finger
+        if (dragPos && connectedCount > 0 && connectedCount < 7) {
+          const last = starCoords(ch.stars[connectedCount - 1]);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(250, 224, 168, 0.45)';
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(dragPos.x, dragPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw 7 Crown Stars
+        ch.stars.forEach((st, idx) => {
+          const p = starCoords(st);
+          const lit = idx < connectedCount;
+          const isNext = idx === connectedCount;
+
+          if (lit || isNext) {
+            const halo = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, lit ? 24 : 20);
+            halo.addColorStop(0, lit ? 'rgba(250, 224, 168, 0.55)' : 'rgba(157, 123, 240, 0.38)');
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, lit ? 24 : 20, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.save();
+          ctx.fillStyle = lit ? '#fae0a8' : (isNext ? '#ffffff' : 'rgba(255,255,255,0.42)');
+          ctx.strokeStyle = lit ? '#e8be74' : (isNext ? 'rgba(250,224,168,0.85)' : 'rgba(255,255,255,0.22)');
+          ctx.lineWidth = isNext ? 2 : 1.4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, lit ? 12 : (isNext ? 13 : 10), 0, Math.PI * 2);
+          ctx.fillStyle = lit ? 'rgba(232, 190, 116, 0.25)' : 'rgba(18, 15, 34, 0.85)';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = lit ? '#fae0a8' : (isNext ? '#fae0a8' : '#b8aa9b');
+          ctx.font = '700 11px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(st.num), p.x, p.y + 0.5);
+          ctx.restore();
+        });
+      }
+
+      function tryHitStar(clientX, clientY) {
+        if (state.solved[ch.day] || connectedCount >= 7) return;
+        const r = canvas.getBoundingClientRect();
+        const x = (clientX - r.left) * (w / r.width);
+        const y = (clientY - r.top) * (h / r.height);
+        dragPos = { x, y };
+
+        const nextStar = ch.stars[connectedCount];
+        const p = starCoords(nextStar);
+        if (Math.hypot(x - p.x, y - p.y) < 30) {
+          sfx.star(connectedCount);
+          memPill.textContent = nextStar.memory;
+          connectedCount++;
+          if (connectedCount === 7) {
+            dragPos = null;
+            drawSky();
+            markSolved(ch.day, true);
+            setTimeout(() => renderChapter(ch.day), 560);
+            return;
+          }
+        }
+        drawSky();
+      }
+
+      let ptrDown = false;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.solved[ch.day]) return;
+        ptrDown = true;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        tryHitStar(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!ptrDown || state.solved[ch.day]) return;
+        tryHitStar(e.clientX, e.clientY);
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => {
+        canvas.addEventListener(ev, () => {
+          ptrDown = false;
+          dragPos = null;
+          drawSky();
+        });
+      });
+
+      drawSky();
+    }
+
+    // Boot
+    updateHeader();
+    if (state.authenticated || isDemoUrl) {
+      renderBoard();
+      showScreen('screenBoard');
+    } else {
+      showScreen('screenWelcome');
+    }
+  })();
+  </script>
+</body>
+</html>

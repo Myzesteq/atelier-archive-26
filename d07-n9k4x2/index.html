@@ -2304,16 +2304,16 @@
       stashes: [
         'На кухне — загляни в шкафчик, где живут приправы и специи.',
         'В спальне — под кроватью, в бельевом ящике или сразу за спинкой дивана.',
-        'На книжной полке или там, где лежат блокноты, пряжа и творческие штуки.',
-        'В шкафу с одеждой на любимой полке или рядом с зеркалом.',
+        'В большом отделении шкафа — первая часть парной улики слишком воздушная и объёмная для маленьких полок!',
+        'В шкафу с одеждой на любимой полке или рядом с зеркалом — именно там ждёт вторая половина вчерашнего подарка!',
         'В прихожей — проверь карман любимой зимней куртки или сумочку.',
         'В ванной — внутри выключенной стиральной машины (не включать!) или на полке с мягкими полотенцами.',
         'Под ёлкой — в самом главном новогоднем тайнике!'
       ],
       finalLetter:
         'Моя любимая Настя,\n\n' +
-        'Дело №07-Н официально закрыто. Семь дней подряд ты искала улики, стирала золотой воск, связывала наши моменты с 12 июня и Равай Бич и поймала стиральную машину с поличным.\n\n' +
-        'Этот новогодний финал я берёг специально для ночи 31 декабря. Пусть маленький сказочный талисман всегда напоминает тебе, как сильно я люблю твою улыбку, твоё творчество и наш уютный мир — с принцессами, пряжей и тёплым какао.\n\n' +
+        'Дело №07-Н официально закрыто. Семь дней подряд ты искала улики, стирала золотой воск, связывала наши моменты с 12 июня и Равай Бич, собрала воедино парный королевский сон и поймала стиральную машину с поличным.\n\n' +
+        'Этот новогодний финал я берёг специально для ночи 31 декабря. Пусть это украшение всегда напоминает тебе, как сильно я люблю твою улыбку, твоё творчество и наш уютный мир — с принцессами, пряжей и тёплым какао.\n\n' +
         'С Новым годом, мой главный детектив!'
     };
 
@@ -2357,48 +2357,52 @@
       },
       {
         day: 3,
-        title: 'Засекреченный фоторобот',
-        subtitle: 'Архив четырёх принцесс',
-        teaserLocked: 'Из сказочного архива исчезли четыре королевских досье. Придётся опознать каждую героиню…',
-        story: 'Из секретного архива пропали четыре сказочные обложки. Опознай каждую принцессу по её вещественным доказательствам — тогда откроется третий тайник.',
+        title: 'Королевский сон · Часть I',
+        subtitle: 'Парное дело (том 1 из 2) · Сны принцесс',
+        pairedBadge: 'Парное дело · Том 1 из 2 · продолжение 28 дек',
+        teaserLocked: 'Двухсерийное расследование! Первая половина парной королевской улики спрятана за снами четырёх принцесс…',
+        story: 'Особое парное дело в двух томах! Сегодня ищем ПЕРВУЮ половину королевского дуэта, а завтрашняя Глава 4 дополнит её второй частью. Опознай четырёх принцесс по их полуночным уликам — и запомни эти четыре предмета: завтра ночью они понадобятся на УФ-столе!',
+        teaser: 'Это только Часть I парного подарка! Его идеальная вторая половина откроется завтра в Главе 4 — принцессы уже оставили на своих четырёх предметах невидимые УФ-метки.',
         mechanic: 'princess',
-        giftHint: 'Свёрток Дня 3 (27 дек)',
+        giftHint: 'Парный подарок · Часть 1 (27 дек)',
         codeWord: 'СКАЗКА',
         vaultDigit: '5',
         hints: [
-          'Фонарики и сковородка — у самой длинноволосой; вилка вместо расчёски — под водой.',
-          'Роза под колпаком принадлежит Белль, а хрустальная туфелька теряется ровно в полночь у Золушки.'
+          'Небесные фонарики запускала Рапунцель, а столетним сном в замке спала принцесса Аврора.',
+          'Роза под колпаком принадлежит Белль, а туфелька в полночь — Золушке. Запомни Фонарик, Корону, Розу и Туфельку для завтрашнего Дня 4!'
         ],
         dossiers: [
-          { id: 'd1', icon: 'lantern', clue: 'Золотой фонарик и подозрительная чугунная сковородка', answer: 'Рапунцель', options: ['Рапунцель', 'Аврора', 'Белль', 'Мерида'] },
-          { id: 'd2', icon: 'rose', clue: 'Алая роза под стеклянным колпаком и старая книга', answer: 'Белль', options: ['Белоснежка', 'Белль', 'Тиана', 'Золушка'] },
-          { id: 'd3', icon: 'fork', clue: 'Серебряная вилка, изъятая вместо расчёски', answer: 'Ариэль', options: ['Жасмин', 'Мулан', 'Ариэль', 'Покахонтас'] },
-          { id: 'd4', icon: 'slipper', clue: 'Одинокая хрустальная туфелька, найденная в 00:00', answer: 'Золушка', options: ['Золушка', 'Рапунцель', 'Эльза', 'Ариэль'] }
+          { id: 'd1', icon: 'lantern', clue: 'Тёплый золотой фонарик в ночном небе и очень длинная коса', answer: 'Рапунцель', options: ['Рапунцель', 'Мерида', 'Моана', 'Эльза'] },
+          { id: 'd2', icon: 'crown', clue: 'Золотая корона и столетний сладкий сон в замке за розовыми шипами', answer: 'Аврора', options: ['Белоснежка', 'Аврора', 'Тиана', 'Жасмин'] },
+          { id: 'd3', icon: 'rose', clue: 'Алая роза под стеклянным куполом и сказки до глубокой ночи', answer: 'Белль', options: ['Мулан', 'Белль', 'Ариэль', 'Покахонтас'] },
+          { id: 'd4', icon: 'slipper', clue: 'Хрустальная туфелька, потерянная ровно с двенадцатым ударом часов', answer: 'Золушка', options: ['Золушка', 'Ариэль', 'Эльза', 'Рапунцель'] }
         ]
       },
       {
         day: 4,
-        title: 'Ночной след в ультрафиолете',
-        subtitle: 'УФ-спектр и шифр-слово',
-        teaserLocked: 'Экватор расследования: невидимые чернила проявятся только под лучом ультрафиолета…',
-        story: 'В четвёртом деле улики написаны невидимыми чернилами. Переключай тёплый свет и УФ-лампу, найди на столе 4 метки с короной ①–④ (игнорируй обманки) и собери из слогов секретное слово.',
+        title: 'Королевский сон · Часть II',
+        subtitle: 'Парное дело (том 2 из 2) · УФ-связь',
+        pairedBadge: 'Парное дело · Том 2 из 2 · дуэт с Днём 3',
+        teaserLocked: 'Вторая половина вчерашней находки! Без неё дуэт не сложится — тайный узор проявится в ультрафиолете…',
+        story: 'Второй том парного дела! Вчерашняя воздушная находка ждёт свой королевский наряд — вторую половину комплекта. Ночью четыре принцессы из Главы 3 оставили невидимые УФ-слоги ①–④ прямо на своих предметах (Фонарик, Корона, Роза и Туфелька). Найди их УФ-лампой и собери слово, объединяющее оба подарка!',
+        teaser: 'Парное дело раскрыто целиком! Вторая половина дуэта найдена — теперь вчерашний и сегодняшний подарки официально одно целое.',
         mechanic: 'uv',
-        giftHint: 'Свёрток Дня 4 (28 дек)',
+        giftHint: 'Парный подарок · Часть 2 (28 дек)',
         codeWord: 'СИЯНИЕ',
         vaultDigit: '9',
         hints: [
-          'Включи «Тёплый свет», чтобы увидеть предметы на столе: зеркало, свеча, конверт и лента — рядом с ними прячутся метки с короной.',
-          'Красные записи — обманки. Нажми «Импульс УФ-радара», а затем собери слоги строго по номерам ① → ② → ③ → ④.'
+          'Включи «Тёплый свет», чтобы увидеть 4 предмета вчерашних принцесс: Фонарик Рапунцель, Корону Авроры, Розу Белль и Туфельку Золушки.',
+          'Тыква и сковородка — красные обманки! Нажми «Импульс УФ-радара» и собери слоги по порядку принцесс ① → ② → ③ → ④ (слово «НЕЖНОСТЬ»).'
         ],
-        wordAnswer: 'СНЕЖИНКА',
-        syllableOrder: ['ИН', 'КА', 'СН', 'ЕЖ'],
+        wordAnswer: 'НЕЖНОСТЬ',
+        syllableOrder: ['ОС', 'ТЬ', 'НЕ', 'ЖН'],
         marks: [
-          { id: 'm1', order: 1, syllable: 'СН', label: '① СН', x: 0.21, y: 0.28 },
-          { id: 'm2', order: 2, syllable: 'ЕЖ', label: '② ЕЖ', x: 0.78, y: 0.26 },
-          { id: 'm3', order: 3, syllable: 'ИН', label: '③ ИН', x: 0.24, y: 0.74 },
-          { id: 'm4', order: 4, syllable: 'КА', label: '④ КА', x: 0.76, y: 0.72 },
-          { id: 'f1', decoy: true, label: '✖ НЕ ТО: ТАПОК', x: 0.50, y: 0.21 },
-          { id: 'f2', decoy: true, label: '✖ МИМО: КОТЛЕТА', x: 0.50, y: 0.79 }
+          { id: 'm1', order: 1, syllable: 'НЕ', label: '① НЕ', x: 0.21, y: 0.28 },
+          { id: 'm2', order: 2, syllable: 'ЖН', label: '② ЖН', x: 0.78, y: 0.26 },
+          { id: 'm3', order: 3, syllable: 'ОС', label: '③ ОС', x: 0.24, y: 0.74 },
+          { id: 'm4', order: 4, syllable: 'ТЬ', label: '④ ТЬ', x: 0.76, y: 0.72 },
+          { id: 'f1', decoy: true, label: '✖ МИМО: ТЫКВА', x: 0.50, y: 0.21 },
+          { id: 'f2', decoy: true, label: '✖ НЕ ТО: СКОВОРОДКА', x: 0.50, y: 0.79 }
         ]
       },
       {
@@ -2477,8 +2481,8 @@
         stars: [
           { num: 1, x: 0.16, y: 0.68, memory: 'Звезда 1 · 25 дек — Тёплое начало квеста' },
           { num: 2, x: 0.12, y: 0.30, memory: 'Звезда 2 · 12 июня и наш солнечный Равай Бич' },
-          { num: 3, x: 0.34, y: 0.48, memory: 'Звезда 3 · Сказочный архив принцесс' },
-          { num: 4, x: 0.50, y: 0.18, memory: 'Звезда 4 · Тайна полуночного спектра' },
+          { num: 3, x: 0.34, y: 0.48, memory: 'Звезда 3 · Королевский сон (Часть I) и сны принцесс' },
+          { num: 4, x: 0.50, y: 0.18, memory: 'Звезда 4 · Королевский сон (Часть II) и дуэт нежности' },
           { num: 5, x: 0.66, y: 0.48, memory: 'Звезда 5 · Тайна перехваченной шифровки' },
           { num: 6, x: 0.88, y: 0.30, memory: 'Звезда 6 · Самый уютный зимний вечер' },
           { num: 7, x: 0.84, y: 0.68, memory: 'Звезда 7 · 31 декабря — Корона для Насти!' }
@@ -2561,6 +2565,12 @@
                     if (i === 0 && val === 'На кухне — там, где живут чашки, чай и какао (в шкафчике рядом с чайником).') {
                       return DEFAULT_CONFIG.stashes[0];
                     }
+                    if (i === 2 && (val.includes('На книжной полке') || val.includes('за длинной шторой'))) {
+                      return DEFAULT_CONFIG.stashes[2];
+                    }
+                    if (i === 3 && val === 'В шкафу с одеждой на любимой полке или рядом с зеркалом.') {
+                      return DEFAULT_CONFIG.stashes[3];
+                    }
                     if (i === 6 && val.includes('бархатную шкатулку')) {
                       return DEFAULT_CONFIG.stashes[6];
                     }
@@ -2568,7 +2578,7 @@
                   })
                 : DEFAULT_CONFIG.stashes.slice(),
               finalLetter: (parsed.config && typeof parsed.config.finalLetter === 'string' && parsed.config.finalLetter.trim())
-                ? ((parsed.config.finalLetter.includes('связывала мотивы') || parsed.config.finalLetter.includes('пустую бархатную шкатулку'))
+                ? ((parsed.config.finalLetter.includes('связывала мотивы') || parsed.config.finalLetter.includes('пустую бархатную шкатулку') || parsed.config.finalLetter.includes('маленький сказочный талисман'))
                     ? DEFAULT_CONFIG.finalLetter
                     : parsed.config.finalLetter)
                 : DEFAULT_CONFIG.finalLetter
@@ -3610,6 +3620,9 @@
           '<span class="eyebrow">Глава 0' + dayNum + ' / 07</span>' +
           (state.solved[dayNum] ? '<span class="stamp">Раскрыто ✓</span>' : '') +
         '</div>' +
+        (ch.pairedBadge
+          ? '<div style="margin-top:9px;"><span class="status-badge status-code" style="font-size:9.5px; padding:4px 10px; white-space:normal; line-height:1.25; max-width:100%;">✦ ' + escapeHtml(ch.pairedBadge) + '</span></div>'
+          : '') +
         '<h2 class="section-title" style="margin-top:10px;">' + escapeHtml(ch.title) + '</h2>' +
         '<p class="chapter-story">' + escapeHtml(ch.story) + '</p>' +
         '<div id="puzzleMount" style="margin-top:15px;"></div>';
@@ -3908,6 +3921,7 @@
     // ─── MECHANIC 3: Modern Princess Bento Cards ──────────────────────
     function getPrincessIcon(name) {
       if (name === 'lantern') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4h6l1 4H8l1-4Z"/><rect x="7" y="8" width="10" height="11" rx="3"/><path d="M12 11v5M10 22h4"/></svg>';
+      if (name === 'crown') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 9l4 4 4-7 4 7 4-4-2 9H6L4 9Z"/><path d="M6 20h12"/></svg>';
       if (name === 'rose') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19h14M7 19V10a5 5 0 0 1 10 0v9"/><path d="M12 16v-4c0-1.5 1.5-2.5 2-2.5s.5 1.5-1 2.5"/></svg>';
       if (name === 'fork') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v6a3 3 0 0 0 6 0V3M11 3v6M11 12v9"/></svg>';
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 16c4 0 6-6 9-6l2 5c2.5 1 5.5.8 7 2v2H3v-3Z"/></svg>';
@@ -4180,44 +4194,75 @@
       }
 
       function drawProps(isWarm) {
-        const stroke = isWarm ? 'rgba(232, 190, 116, 0.55)' : 'rgba(157, 123, 240, 0.13)';
-        const fill = isWarm ? 'rgba(232, 190, 116, 0.08)' : 'rgba(157, 123, 240, 0.03)';
+        const stroke = isWarm ? 'rgba(232, 190, 116, 0.58)' : 'rgba(157, 123, 240, 0.14)';
+        const fill = isWarm ? 'rgba(232, 190, 116, 0.09)' : 'rgba(157, 123, 240, 0.03)';
         ctx.save();
         ctx.strokeStyle = stroke;
         ctx.fillStyle = fill;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.5;
 
-        ctx.beginPath(); ctx.ellipse(w * 0.21, h * 0.27, 29, 37, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(w * 0.21, h * 0.27, 22, 29, -0.15, 0, Math.PI * 2); ctx.stroke();
-
-        ctx.fillRect(w * 0.78 - 15, h * 0.22, 30, 36);
-        ctx.strokeRect(w * 0.78 - 15, h * 0.22, 30, 36);
-        ctx.beginPath(); ctx.ellipse(w * 0.78, h * 0.17, 5.5, 10.5, 0, 0, Math.PI * 2);
-        if (isWarm) { ctx.fillStyle = 'rgba(250, 206, 112, 0.5)'; ctx.fill(); }
+        // 1. Rapunzel's Lantern (top-left: 0.21, 0.27)
+        const lx = w * 0.21, ly = h * 0.27;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(lx - 18, ly - 22, 36, 44, 7) : ctx.rect(lx - 18, ly - 22, 36, 44);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(lx - 12, ly - 22); ctx.lineTo(lx - 8, ly - 30); ctx.lineTo(lx + 8, ly - 30); ctx.lineTo(lx + 12, ly - 22); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(lx, ly + 2, 5, 9, 0, 0, Math.PI * 2);
+        if (isWarm) { ctx.fillStyle = 'rgba(250, 206, 112, 0.48)'; ctx.fill(); ctx.fillStyle = fill; }
         ctx.stroke();
 
-        ctx.fillStyle = fill;
-        ctx.fillRect(w * 0.24 - 31, h * 0.74 - 21, 62, 40);
-        ctx.strokeRect(w * 0.24 - 31, h * 0.74 - 21, 62, 40);
-        ctx.beginPath(); ctx.moveTo(w * 0.24 - 31, h * 0.74 - 21); ctx.lineTo(w * 0.24, h * 0.74 + 2); ctx.lineTo(w * 0.24 + 31, h * 0.74 - 21); ctx.stroke();
+        // 2. Aurora's Crown (top-right: 0.78, 0.26)
+        const cx = w * 0.78, cy = h * 0.26;
+        ctx.beginPath();
+        ctx.moveTo(cx - 26, cy + 16);
+        ctx.lineTo(cx - 29, cy - 8);
+        ctx.lineTo(cx - 13, cy + 4);
+        ctx.lineTo(cx, cy - 18);
+        ctx.lineTo(cx + 13, cy + 4);
+        ctx.lineTo(cx + 29, cy - 8);
+        ctx.lineTo(cx + 26, cy + 16);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
 
-        ctx.fillRect(w * 0.76 - 27, h * 0.72 - 20, 54, 40);
-        ctx.strokeRect(w * 0.76 - 27, h * 0.72 - 20, 54, 40);
-        ctx.beginPath(); ctx.moveTo(w * 0.76 - 27, h * 0.72); ctx.lineTo(w * 0.76 + 27, h * 0.72); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(w * 0.76, h * 0.72 - 20); ctx.lineTo(w * 0.76, h * 0.72 + 20); ctx.stroke();
+        // 3. Belle's Rose Dome (bottom-left: 0.24, 0.74)
+        const rx = w * 0.24, ry = h * 0.74;
+        ctx.beginPath();
+        ctx.arc(rx, ry - 6, 21, Math.PI, 0);
+        ctx.lineTo(rx + 21, ry + 18);
+        ctx.lineTo(rx - 21, ry + 18);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rx - 26, ry + 18); ctx.lineTo(rx + 26, ry + 18); ctx.stroke();
+        ctx.beginPath(); ctx.arc(rx, ry - 6, 5.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + 15); ctx.stroke();
+
+        // 4. Cinderella's Glass Slipper (bottom-right: 0.76, 0.72)
+        const sx = w * 0.76, sy = h * 0.72;
+        ctx.beginPath();
+        ctx.moveTo(sx - 26, sy + 12);
+        ctx.quadraticCurveTo(sx - 12, sy + 12, sx - 2, sy - 10);
+        ctx.lineTo(sx + 5, sy + 4);
+        ctx.quadraticCurveTo(sx + 18, sy + 8, sx + 26, sy + 14);
+        ctx.lineTo(sx + 26, sy + 18);
+        ctx.lineTo(sx - 18, sy + 18);
+        ctx.lineTo(sx - 21, sy + 10);
+        ctx.lineTo(sx - 26, sy + 18);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
 
         if (isWarm) {
-          ctx.fillStyle = 'rgba(250, 224, 168, 0.76)';
+          ctx.fillStyle = 'rgba(250, 224, 168, 0.8)';
           ctx.font = '600 9.5px monospace';
           ctx.textAlign = 'center';
-          ctx.fillText('ЗЕРКАЛО', w * 0.21, h * 0.27 + 48);
-          ctx.fillText('СВЕЧА', w * 0.78, h * 0.22 + 49);
-          ctx.fillText('КОНВЕРТ', w * 0.24, h * 0.74 + 31);
-          ctx.fillText('ЛЕНТА', w * 0.76, h * 0.72 + 32);
+          ctx.fillText('① ФОНАРИК', lx, ly + 36);
+          ctx.fillText('② КОРОНА', cx, cy + 31);
+          ctx.fillText('③ РОЗА', rx, ry + 31);
+          ctx.fillText('④ ТУФЕЛЬКА', sx, sy + 31);
         }
 
-        ctx.beginPath(); ctx.arc(w * 0.50, h * 0.50, 21, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(w * 0.50 + 15, h * 0.50 + 15); ctx.lineTo(w * 0.50 + 34, h * 0.50 + 34); ctx.stroke();
+        // Magnifying glass emblem in center
+        ctx.beginPath(); ctx.arc(w * 0.50, h * 0.50, 19, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.50 + 13, h * 0.50 + 13); ctx.lineTo(w * 0.50 + 30, h * 0.50 + 30); ctx.stroke();
         ctx.restore();
       }
 

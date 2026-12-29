@@ -2417,7 +2417,7 @@
     const CAESAR_CIPHER = caesarShiftText(CAESAR_PLAIN, CAESAR_SHIFT);
 
     const DEFAULT_CONFIG = {
-      scheduleRev: 6,
+      scheduleRev: 7,
       startDate: '2026-12-23',
       stashes: [
         'В шкафу, где висят куртки — проверь внутри и обязательно посмотри сверху (эта королевская улика заняла сразу два места!).',
@@ -2425,15 +2425,15 @@
         'На кухне — загляни в шкафчик, где живут приправы и специи.',
         'На кухне — проверь холодильник, выключенную духовку или большой шкафчик!',
         'В спальне или гостиной — проверь под кроватью, за диваном или рядом со своей пряжей!',
-        'В ванной — внутри выключенной стиральной машины (не включать!) или на полке с мягкими полотенцами.',
+        'День передышки 28 декабря — тайный курьер пережидал метель, шестой ключ сейфа (#6: 1) передан штабом в Блокнот автоматически!',
+        'Вчерашняя двойная пушистая посылка сегодня прорвалась сквозь метель и вручена детективу лично в руки!',
         'У зеркала, на комоде или на любимой полке в шкафу с одеждой — проверь там!',
-        'На книжной полке, на подоконнике или рядом с твоими блокнотами — загляни туда!',
         'Под ёлкой — в самом главном новогоднем тайнике!'
       ],
       finalLetter:
         'Моя любимая Настя,\n\n' +
-        'Дело №07-Н официально закрыто. Девять зимних вечеров подряд ты искала улики, крутила шифры, стирала золотой воск, связывала наши моменты с 12 июня и Равай Бич, слушала полуночную шкатулку и поймала стиральную машину с поличным.\n\n' +
-        'Этот новогодний финал я берёг специально для ночи 31 декабря. Пусть это украшение всегда напоминает тебе, как сильно я люблю твою улыбку, твоё творчество и наш уютный мир — с принцессами, пряжей и тёплым какао.\n\n' +
+        'Дело №07-Н официально закрыто. С 23 по 31 декабря ты раскрывала тайны принцесс, связывала наши моменты с 12 июня и Равай Бич, стирала золотой воск, светила ультрафиолетом, крутила шифры, дождалась пушистую посылку сквозь снежную передышку и сыграла мелодию полуночной шкатулки.\n\n' +
+        'Этот новогодний финал я берёг специально для ночи 31 декабря. Пусть это украшение всегда напоминает тебе, как сильно я люблю твою улыбку, твоё творчество и наш уютный мир — с котиками, пряжей и тёплым какао.\n\n' +
         'С Новым годом, мой главный детектив!'
     };
 
@@ -2538,57 +2538,30 @@
       },
       {
         day: 6,
-        title: 'Алиби домашнего круга',
-        subtitle: 'Допрос трёх свидетелей',
-        teaserLocked: 'Трое домашних свидетелей путаются в показаниях о пропавшем пушистом свёртке…',
-        story: 'Трое домашних свидетелей дают показания о пропавшем пушистом свёртке. Открой досье каждого, найди прокол в алиби и нажми «Уличить!».',
-        mechanic: 'interrogation',
-        giftHint: 'Свёрток Дня 6 (28 дек)',
-        codeWord: 'ЛАПКИ',
+        isRestDay: true,
+        title: 'Затишье в метели',
+        subtitle: 'День передышки · Курьер в пути',
+        pairedBadge: 'День передышки · без поиска тайника',
+        teaserLocked: 'В штабе тихий зимний перерыв: снежная буря задержала курьера в пути…',
+        story: 'Экстренная сводка штаба за 28 декабря: предновогодняя метель задержала тайного курьера в пути на сутки, поэтому вчерашний вечер официально объявлен днём уютной передышки без поиска коробки!',
+        mechanic: 'restday',
+        giftHint: 'День передышки (28 дек · без коробки)',
+        codeWord: 'МЕТЕЛЬ',
         vaultDigit: '1',
-        hints: [
-          'Перечитай показания всех троих: двое действительно ничего не прячут.',
-          'Посмотри, кто сам проболтался про «подозрительно пушистый свёрток внутри».'
-        ],
-        suspects: [
-          {
-            id: 'kettle',
-            icon: 'kettle',
-            name: 'Чайник',
-            role: 'Свидетель с кухни',
-            quote: '«Я честный, свищу только по делу. На днях видел новую кружку у приправ, а сегодня — ни одной улики.»',
-            guilty: false,
-            alibiNote: 'Алиби железное: внутри только вода и лёгкий пар.'
-          },
-          {
-            id: 'washer',
-            icon: 'washer',
-            name: 'Стиральная машина',
-            role: 'Подозреваемая из ванной',
-            quote: '«Клянусь барабаном, я вообще не запускалась и чужие пары не прячу! И понятия не имею, откуда у меня внутри этот подозрительно пушистый свёрток… ой.»',
-            guilty: true,
-            alibiNote: 'Проговорилась прямо в протоколе!'
-          },
-          {
-            id: 'fridge',
-            icon: 'fridge',
-            name: 'Холодильник',
-            role: 'Свидетель-молчун',
-            quote: '«У меня недавно была ревизия: мандарины, сыр и новогодние запасы. Ничего пушистого у себя не прятал.»',
-            guilty: false,
-            alibiNote: 'Алиби подтверждено: температура в норме, свёртков нет.'
-          }
-        ]
+        hints: []
       },
       {
         day: 7,
+        deliveredInHand: true,
+        autoCreditTagOnSolve: true,
         title: 'Зеркальный архив улик',
-        subtitle: 'Восемь сургучных печатей',
-        teaserLocked: 'На бархатном столе лежат восемь закрытых карточек с парными символами нашей истории…',
-        story: 'В седьмой главе архивариус перемешал четыре парных символа нашей истории под сургучными печатями. Переворачивай карточки по две и собери все 4 пары, чтобы проявить седьмой тайник!',
+        subtitle: 'Посылка сквозь метель · 8 печатей',
+        pairedBadge: 'Двойная посылка доехала сквозь вчерашнюю метель!',
+        teaserLocked: 'Задержавшаяся в метели пушистая посылка уже здесь — собери четыре парных печати нашей истории…',
+        story: 'После вчерашней снежной передышки расследование продолжается! Задержавшаяся двойная пушистая посылка сегодня прорвалась сквозь метель к 29 декабря. Собери четыре парных символа нашей истории под сургучными печатями, чтобы подтвердить доставку и забрать седьмой ключ сейфа!',
         mechanic: 'memory',
-        giftHint: 'Свёрток Дня 7 (29 дек)',
-        codeWord: 'ЗВЕЗДА',
+        giftHint: 'Двойная пушистая посылка (29 дек · вручена)',
+        codeWord: 'ЛАПКИ',
         vaultDigit: '4',
         hints: [
           'Запоминай, где открывались Пальма Равай, Сердце 12 июня, Пчёлка из песни Никиты и Золотая Корона.',
@@ -2643,9 +2616,9 @@
           { num: 2, x: 0.09, y: 0.35, memory: 'Звезда 2 · 24 дек — 12 июня и наш солнечный Равай Бич' },
           { num: 3, x: 0.23, y: 0.53, memory: 'Звезда 3 · 25 дек — Тёплый след у камина' },
           { num: 4, x: 0.36, y: 0.23, memory: 'Звезда 4 · 26 дек — Полуночный УФ-спектр и тёплые объятия' },
-          { num: 5, x: 0.50, y: 0.47, memory: 'Звезда 5 · 27 дек — Перехваченная шифровка' },
-          { num: 6, x: 0.64, y: 0.23, memory: 'Звезда 6 · Весёлый допрос и мягкий вечер' },
-          { num: 7, x: 0.77, y: 0.53, memory: 'Звезда 7 · Зеркальный архив наших символов' },
+          { num: 5, x: 0.50, y: 0.47, memory: 'Звезда 5 · 27 дек — Перехваченная шифровка и тёплый шедевр' },
+          { num: 6, x: 0.64, y: 0.23, memory: 'Звезда 6 · 28 дек — Снежная передышка и метель на линии' },
+          { num: 7, x: 0.77, y: 0.53, memory: 'Звезда 7 · 29 дек — Зеркальный архив и двойная пушистая посылка' },
           { num: 8, x: 0.91, y: 0.35, memory: 'Звезда 8 · Шкатулка кануна полуночи' },
           { num: 9, x: 0.85, y: 0.74, memory: 'Звезда 9 · 31 декабря — Корона для Насти!' }
         ]
@@ -2722,7 +2695,9 @@
             }
             const sameRev = parsed.config && parsed.config.scheduleRev === DEFAULT_CONFIG.scheduleRev;
             if (!sameRev) {
-              [5, 6, 7, 8].forEach(d => {
+              fresh.solved[6] = true;
+              fresh.codesEntered[6] = true;
+              [7, 8].forEach(d => {
                 if (!fresh.codesEntered[d]) {
                   delete fresh.solved[d];
                   delete fresh.hintLevel[d];
@@ -2735,7 +2710,7 @@
               stashes: (sameRev && parsed.config && Array.isArray(parsed.config.stashes) && parsed.config.stashes.length === TOTAL_DAYS)
                 ? parsed.config.stashes.map((s, i) => String(s || DEFAULT_CONFIG.stashes[i]))
                 : DEFAULT_CONFIG.stashes.slice(),
-              finalLetter: (parsed.config && typeof parsed.config.finalLetter === 'string' && parsed.config.finalLetter.trim())
+              finalLetter: (sameRev && parsed.config && typeof parsed.config.finalLetter === 'string' && parsed.config.finalLetter.trim())
                 ? parsed.config.finalLetter
                 : DEFAULT_CONFIG.finalLetter
             };
@@ -3071,7 +3046,8 @@
           '</div>';
 
         if (isSolved) {
-          bodyHtml += '<div class="nb-stash-note">Тайник: ' + escapeHtml(stashText) + '</div>';
+          const prefix = ch.isRestDay ? 'Сводка: ' : (ch.deliveredInHand ? 'Доставка: ' : 'Тайник: ');
+          bodyHtml += '<div class="nb-stash-note">' + prefix + escapeHtml(stashText) + '</div>';
         } else {
           bodyHtml += '<div class="muted" style="font-size:11.5px;">Пройди мини-игру Дня ' + d + ', чтобы сохранить сюда адрес тайника.</div>';
         }
@@ -3564,7 +3540,7 @@
           badgeHtml = '<span class="status-badge status-sealed">Откроется ' + dtStr + '</span>';
           subText = 'Доступно с полуночи';
         } else {
-          badgeHtml = '<span class="status-badge status-solved">Раскрыто ✓</span>';
+          badgeHtml = '<span class="status-badge status-solved">' + (ch.isRestDay ? 'Передышка ✓' : 'Раскрыто ✓') + '</span>';
           if (ch.codeWord && !state.codesEntered[ch.day]) {
             badgeHtml += '<span class="status-badge status-code">Впиши бирку</span>';
           }
@@ -3635,10 +3611,10 @@
 
       let innerHtml =
         '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
-          '<span class="eyebrow emerald">Тайник обнаружен</span>' +
-          '<span class="stamp">Адрес в Блокноте ✓</span>' +
+          '<span class="eyebrow emerald">' + (ch.deliveredInHand ? 'Посылка доставлена' : 'Тайник обнаружен') + '</span>' +
+          '<span class="stamp">' + (ch.deliveredInHand ? 'Ключ в Блокноте ✓' : 'Адрес в Блокноте ✓') + '</span>' +
         '</div>' +
-        '<h3 class="section-title" style="font-size:24px; margin-top:10px;">Ищи подарок здесь</h3>' +
+        '<h3 class="section-title" style="font-size:24px; margin-top:10px;">' + (ch.deliveredInHand ? 'Улика уже у тебя!' : 'Ищи подарок здесь') + '</h3>' +
         '<div class="stash-box">' + escapeHtml(stashText) + '</div>';
 
       if (ch.teaser) {
@@ -3699,9 +3675,30 @@
       return wrap;
     }
 
+    function syncRestDays() {
+      let changed = false;
+      CHAPTERS.forEach(ch => {
+        if (ch.isRestDay && (isDateUnlocked(ch.day) || state.solved[ch.day])) {
+          if (!state.solved[ch.day] || !state.codesEntered[ch.day]) {
+            state.solved[ch.day] = true;
+            state.codesEntered[ch.day] = true;
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        saveState();
+        updateHeader();
+      }
+    }
+
     function markSolved(dayNum, isGrandFinale) {
+      const chObj = CHAPTERS[dayNum - 1];
       if (!state.solved[dayNum]) {
         state.solved[dayNum] = true;
+        if (chObj && chObj.autoCreditTagOnSolve && chObj.codeWord) {
+          state.codesEntered[dayNum] = true;
+        }
         saveState();
         updateHeader();
         if (isGrandFinale) {
@@ -3712,6 +3709,10 @@
           sfx.solve();
           burstGold(38, false);
         }
+      } else if (chObj && chObj.autoCreditTagOnSolve && chObj.codeWord && !state.codesEntered[dayNum]) {
+        state.codesEntered[dayNum] = true;
+        saveState();
+        updateHeader();
       }
     }
 
@@ -3803,16 +3804,47 @@
       else if (ch.mechanic === 'princess') mountPrincess(mount, ch);
       else if (ch.mechanic === 'uv') mountUV(mount, ch);
       else if (ch.mechanic === 'cipher') mountCipher(mount, ch);
+      else if (ch.mechanic === 'restday') mountRestDay(mount, ch);
       else if (ch.mechanic === 'interrogation') mountInterrogation(mount, ch);
       else if (ch.mechanic === 'memory') mountMemory(mount, ch);
       else if (ch.mechanic === 'musicbox') mountMusicBox(mount, ch);
       else if (ch.mechanic === 'vault') mountVault(mount, ch);
 
-      core.appendChild(buildHintBlock(ch));
+      if (!ch.isRestDay) {
+        core.appendChild(buildHintBlock(ch));
+      }
 
-      if (state.solved[dayNum]) {
+      if (state.solved[dayNum] && !ch.isRestDay) {
         host.appendChild(buildRewardCard(ch));
       }
+    }
+
+    function mountRestDay(mount, ch) {
+      state.solved[ch.day] = true;
+      state.codesEntered[ch.day] = true;
+      saveState();
+      updateHeader();
+
+      const card = document.createElement('div');
+      card.style.cssText = 'padding:18px 16px; border-radius:18px; border:1px solid rgba(52,179,124,0.42); background:linear-gradient(155deg, rgba(24,42,36,0.75), rgba(16,13,22,0.92)); display:flex; flex-direction:column; gap:12px;';
+      card.innerHTML =
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+          '<span class="eyebrow emerald">Сводка штаба · 28 дек</span>' +
+          '<span class="stamp">Ключ сейфа #' + ch.day + ': ' + ch.vaultDigit + ' ✓</span>' +
+        '</div>' +
+        '<div style="font-family:var(--font-serif); font-size:21px; font-weight:700; color:var(--gold-bright); line-height:1.25;">Связной переждал бурю, а посылка доехала сегодня!</div>' +
+        '<div class="muted" style="font-size:13.5px; line-height:1.5;">' +
+          'Искать коробку за вчерашний вечер не нужно — это официальный день передышки. Чтобы все 8 ключей к новогоднему сейфу 31 декабря были на месте, штаб зачислил код <strong>«' + escapeHtml(ch.codeWord) + '» (цифра ' + ch.vaultDigit + ')</strong> прямо в твой Блокнот автоматически!' +
+        '</div>' +
+        '<button class="btn btn-primary plain" type="button" id="goDay7Btn">Перейти к Дню 7 (29 дек) &rarr;</button>';
+      mount.appendChild(card);
+
+      card.querySelector('#goDay7Btn').addEventListener('click', () => {
+        sfx.click();
+        activeChapter = 7;
+        renderChapter(7);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     // ─── MECHANIC 1: Modern Metallic Scratch Card ─────────────────────
@@ -5518,6 +5550,7 @@
     }
 
     // Boot
+    syncRestDays();
     updateHeader();
     if (state.authenticated || isDemoUrl) {
       renderBoard();
